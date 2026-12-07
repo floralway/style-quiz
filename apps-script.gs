@@ -27,6 +27,7 @@ const SETTINGS = {
 };
 
 const HEADER_LABELS = {
+  sid: '送出編號',
   s1: 'S1 照鏡子', s2: 'S2 朋友說', s3: 'S3 買衣服', s4: 'S4 重要場合', s5: 'S5 整理衣櫃', s6: 'S6 看合照', s7: 'S7 穿搭願望',
   time: '填寫時間', version: '版本', result: '結果類型', branch: '成束支線',
   'score_萌芽': '萌芽分數', 'score_舒枝': '舒枝分數', 'score_含苞': '含苞分數', 'score_成束': '成束分數',
@@ -42,8 +43,13 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const data = JSON.parse(e.postData.contents);
-    const qa = data.qa || []; delete data.qa;
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (data.event) { logFunnel(ss, data.event, data); return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON); }
+    const cache = CacheService.getScriptCache();
+    if (data.sid && cache.get('sid_' + data.sid)) {   // 同一份重送：不重複寫入、不重複寄信
+      return ContentService.createTextOutput(JSON.stringify({ ok: true, dup: true })).setMimeType(ContentService.MimeType.JSON);
+    }
+    const qa = data.qa || []; delete data.qa;
     const sheetName = data.version === 'lecture' ? 'lecture' : 'website';   // 官網版與 LINE 版同一張表，用「來源」區分
     const sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
 
@@ -75,6 +81,8 @@ function doPost(e) {
     }
     const row = keys.map(k => (data[k] === undefined ? '' : data[k]));
     sheet.appendRow(row);
+    if (data.sid) cache.put('sid_' + data.sid, '1', 21600);
+    try { logFunnel(ss, 'submit', data); } catch (fErr) {}
 
     return ContentService.createTextOutput(JSON.stringify({ ok: true }))
       .setMimeType(ContentService.MimeType.JSON);
@@ -494,4 +502,22 @@ function testNotify() {
     route: 'A 未做過分析', email: '', gender: '女', age: '30–39 歲', role: '上班族', region: '台灣－中部', src: '官網版', version: 'website',
     'score_萌芽': 2, 'score_初綻': 5, 'score_含苞': 3, 'score_成束': 1, mail_sent: '已寄出' },
     [{ n: 1, q: '你做過色彩、骨架或風格分析嗎？', a: '沒有' }, { n: 6, q: '早上出門前，最花你時間的是？', a: '其他：常常拖到最後一刻才出門' }]);
+}
+
+
+/* ================= 漏斗：打開 → 開始 → 答完第 1 題 → 到最後一頁 → 成功送出 ================= */
+function logFunnel(ss, ev, d) {
+  const sh = ss.getSheetByName('漏斗') || ss.insertSheet('漏斗');
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(['時間', '編號', '步驟', '版本', '來源', '語言']);
+    const steps = [['open', '打開頁面'], ['start', '按下開始'], ['q1', '答完第 1 題'], ['end', '到最後一頁'], ['submit', '成功送出']];
+    sh.getRange(1, 8, 1, 5).setValues([['步驟', '說明', '官網', 'LINE', '講座']]).setFontWeight('bold');
+    steps.forEach((s, i) => {
+      const r = i + 2;
+      sh.getRange(r, 8, 1, 5).setValues([[s[0], s[1],
+        '=COUNTIFS($C:$C,H' + r + ',$D:$D,"website")', '=COUNTIFS($C:$C,H' + r + ',$D:$D,"line")', '=COUNTIFS($C:$C,H' + r + ',$D:$D,"lecture")']]);
+    });
+    sh.setFrozenRows(1);
+  }
+  sh.appendRow([new Date(), d.sid || '', ev, d.version || '', d.src || '', d.lang || '']);
 }
