@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你的穿搭花期</title>
+<meta name="claude:search" content="一本明亮花色的像素風翻頁書，開場有一扇木門和管家老奶奶，書皮依時期分成薄荷綠、玫瑰粉、紫丁香和藍莓紫，給做完穿搭測驗的人玩的二選一小遊戲。翻開書，每一頁先放一句測驗裡選過的話，再比較兩張像素穿搭圖，選完要說很確定還是用猜的。最後整理出看出來和容易忽略的地方。也可以叫穿搭測驗後續遊戲、手帳風穿搭 quiz、專屬版穿搭圖鑑。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="你的穿搭花期｜找出你的穿搭盲點">
+<meta property="og:description" content="Evelyn 老師依照你的測驗答案，為你準備的一本冊子。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 專屬版：一本翻開的穿搭花期。顏色跟著客人的時期變（--c 主色、--s 輔助色、--d 主色加深；其餘是共用色） */
+:root{color-scheme:light;--c:#9AD1B8;--s:#EBF5C6;--d:#3f8669;--t:#2C3E50;--ts:#fff;--paper:#F8F9FA;--line:#d9dfe7;--gr:#8E9AAB;--ink:#2C3E50;--e:#2C3E50;--soft:#5d6b7d;--px:'DotGothic16','PingFang TC','Noto Sans TC',sans-serif;--tx:'Noto Sans TC','PingFang TC',sans-serif}
+:root[data-theme]{color-scheme:light}
+[data-k=H]{--c:#F28DA8;--s:#B5D6F0;--d:#bf4a6e}[data-k=S]{--c:#C9B8E6;--s:#F3DCE4;--d:#7a62ab}[data-k=C]{--c:#5B6B9E;--s:#D4B2C2;--d:#3c4a78;--t:#fff;--ts:#3c4a78}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--s);color:var(--ink);font:16px/1.7 var(--tx);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--d);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--px);font-weight:400}
+.nb{display:inline-block}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1000px;margin:0 auto;padding:12px 12px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 4px 10px;font:14px var(--px);color:var(--e)}
+.top button{background:none;border:0;min-height:44px;padding:0 6px;font:14px var(--px)}
+/* 像素階梯角 */
+.pxc{clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+.stage{perspective:1600px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:8px 14px;border:0;background:var(--e);color:#fff;font:18px/1.3 var(--px);text-decoration:none;text-align:center}
+.btn.b2{background:var(--s);color:var(--e)}
+.btn:active{transform:translateY(2px)}
+
+/* 封面 */
+.cover{max-width:430px;margin:0 auto;background:var(--c);padding:30px 24px 28px 46px;position:relative;text-align:center;transform-origin:0 50%}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--d)}
+.cover::after{content:"";position:absolute;left:26px;top:0;bottom:0;border-left:3px dashed rgba(255,255,255,.45)}
+.cover h1{font-size:clamp(30px,8.6vw,38px);line-height:1.25;color:var(--t);text-shadow:2px 2px 0 var(--ts);position:relative;white-space:nowrap}
+.cover .sub{font:18px/1.4 var(--px);color:var(--t);margin-top:6px;position:relative}
+.cover .fl{position:absolute;width:46px}.cover .fl svg{display:block;width:100%}
+.plate{background:var(--paper);margin:16px 0 16px;padding:12px 12px 16px}
+.plate img{width:min(210px,60%);display:block;margin:0 auto -4px}
+.plate b{font:400 22px/1.3 var(--px);display:block}.plate span{font-size:15px;color:var(--soft)}
+.cover p.in{background:var(--paper);padding:12px 14px;margin-bottom:16px;text-align:left;font-size:16px}
+.cover .quiet{background:none;border:0;min-height:44px;margin-top:6px;text-decoration:underline;font-size:15px;color:var(--t)}
+.plate{position:relative}
+.cover.open{transform:rotateY(-105deg);transition:transform .7s steps(9)}
+</style>
+<style>
+/* 內頁：手機一頁，寬螢幕攤開成左右兩頁 */
+.book{background:var(--c);padding:10px 26px 12px 10px;position:relative}
+.tabs{position:absolute;right:0;top:34px;display:grid;gap:6px;width:24px}
+.tabs i{height:34px;background:#fff8;display:grid;place-items:center;font:400 14px/1 var(--px);font-style:normal;color:var(--ink)}
+.tabs i.now{background:var(--paper);margin-left:-6px}.tabs i.done{background:var(--d)}
+.tabs svg{width:18px;height:18px}
+.leaf{background:var(--paper);background-image:radial-gradient(var(--line) 1px,transparent 1.5px);background-size:16px 16px;padding:18px 14px 20px;transform-origin:0 50%}
+.leaf.in{animation:turn .45s steps(7)}
+@keyframes turn{from{transform:rotateY(-70deg);opacity:.2}}
+.said{background:var(--s);padding:10px 12px 12px;position:relative;margin:0 0 14px}
+.said small{font:14px var(--px);display:block;color:var(--ink)}
+.said q{quotes:none;font:18px/1.45 var(--px);display:block;color:var(--ink)}
+.said p{font-size:15px;line-height:1.55;margin-top:8px;padding-top:8px;border-top:2px dashed var(--gr)}
+.ask{font-size:clamp(21px,5.6vw,26px);line-height:1.4;background:var(--paper)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+.pair.wide{grid-template-columns:1fr}
+.shot{border:0;background:#fff;padding:8px 8px 6px;position:relative;box-shadow:0 0 0 2px var(--gr),4px 4px 0 2px var(--line);transition:transform .1s}
+.shot::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:var(--c);opacity:.85;z-index:1}
+.shot img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff}
+.wide .shot img{aspect-ratio:3/2}
+.shot b{font:400 18px/1.6 var(--px);display:block}
+.shot.on{box-shadow:0 0 0 4px var(--d)}
+.shot.good{box-shadow:0 0 0 4px var(--d)}.shot.good b{background:var(--d);color:#fff}
+.shot.dim{opacity:.5}
+.shot[disabled]{cursor:default;color:inherit}
+.sure{margin-top:16px;background:var(--paper)}.sure p{font:17px var(--px);text-align:center;margin-bottom:8px}
+.sure div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.host{display:flex;align-items:flex-end;gap:10px;margin-top:14px;min-height:96px}
+.host img{height:96px;width:auto;flex:none}.host.think img{animation:bob 1.6s steps(2) infinite}
+.host p{background:#fff;box-shadow:0 0 0 2px var(--line);padding:8px 12px;font:16px/1.5 var(--px);margin-bottom:22px}
+.why{background:var(--paper);margin-top:16px}
+.stick{display:flex;align-items:center;gap:10px;margin-bottom:8px}.stick svg{width:44px;height:44px;flex:none;animation:st .3s steps(4)}
+@keyframes st{from{transform:scale(1.8);opacity:0}}
+.stick h3{font-size:21px;line-height:1.3}.stick small{font-size:14px;color:var(--soft)}
+.why .btn{margin-top:14px}
+@media(min-width:820px){
+ .book{padding:14px 34px 16px 14px}.tabs{width:32px}.tabs i{height:48px}
+ .leaf.sp{display:grid;grid-template-columns:5fr 7fr;gap:0 48px;padding:30px 28px;position:relative;min-height:600px}
+ .leaf.sp::before{content:"";position:absolute;left:calc((100% - 104px)*5/12 + 52px);top:0;bottom:0;border-left:4px solid var(--line)}
+ .leaf.sp>.l{display:flex;flex-direction:column}.leaf.sp .host{margin-top:auto}
+ .pair{margin-top:10px}.shot img{max-height:480px}
+ .host img,.host{height:130px}
+}
+</style>
+<style>
+/* 最後一頁 */
+.fin h2{font-size:clamp(27px,7.4vw,36px);line-height:1.3;background:var(--paper)}
+.fin .mir{margin:14px 0 18px;background:var(--paper)}.fin .mir q{quotes:none;font:17px/1.5 var(--px);color:var(--soft);display:block}
+.mir p b{font-weight:700;display:block;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+.two div{background:#fff;box-shadow:0 0 0 2px var(--gr);padding:10px;display:flex;align-items:center;gap:6px;font:17px var(--px);white-space:nowrap}.two .hot{background:var(--s)}
+.two svg{width:26px;height:26px;flex:none}.two b{font-weight:400}.two i{font-style:normal;font-size:28px;line-height:1;margin-left:auto}
+.rh{font-size:clamp(17px,4.7vw,20px);line-height:1.4}.gd{margin-top:14px}.gd summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:18px var(--px);text-decoration:underline}
+.rec{list-style:none;margin:8px 0 20px;padding:0;background:var(--paper)}
+.rec li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0;border-top:2px solid var(--line)}
+.rec svg{width:26px;height:26px;margin-top:2px}.rec p{font-size:15px;line-height:1.55}.rec p.s{color:var(--soft)}
+.end{background:var(--e);color:#fff;padding:18px 16px}.end h3{font-size:22px;line-height:1.4;margin-bottom:6px}
+.end p{font-size:16px;margin-bottom:14px}.end .btn{background:var(--s);color:var(--e)}
+.again{background:none;border:0;min-height:48px;width:100%;text-decoration:underline;margin-top:8px}
+.demo{max-width:620px;margin:26px auto 0;text-align:center;font-size:14px;color:var(--e)}
+.demo div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.demo button{background:var(--paper);border:0;min-height:44px;padding:0 14px;font-size:15px}.demo button[aria-pressed=true]{background:var(--e);color:#fff}
+@media(min-width:820px){.fin .l .again{margin-bottom:0}.fin h2{font-size:34px}}
+</style>
+<style>
+/* 開場：木門 → 管家奶奶 → 書桌上的冊子 */
+.intro{position:fixed;inset:0;z-index:20;overflow:hidden;background:var(--s);cursor:pointer}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.talk{position:absolute;left:50%;bottom:64%;transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:var(--paper);border:4px solid var(--ink);padding:12px 16px 14px;color:var(--ink);font:clamp(19px,5.2vw,23px)/1.5 var(--px);min-height:98px}
+.talk span{white-space:pre-line}
+.talk[hidden]{display:none}
+.talk::before,.talk::after{content:"";position:absolute;left:50%;margin-left:-12px;border:12px solid transparent;border-bottom:0}
+.talk::before{bottom:-16px;border-top-color:var(--ink)}.talk::after{bottom:-10px;border-top-color:var(--paper)}
+.talk small{display:block;font:15px var(--px);color:var(--d)}
+.talk i{position:absolute;right:12px;bottom:4px;font-style:normal;font-size:16px;animation:bob 1s steps(2) infinite}
+.intro .skip{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 14px;border:0;background:#2c3e50b3;color:#fff;font:15px var(--px)}
+.intro .snd2{position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 14px;border:0;background:#2c3e50b3;color:#fff;font:15px var(--px)}
+.intro .op{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:min(300px,calc(100% - 48px))}
+.intro .op[hidden]{display:none}
+.intro.out{opacity:0;transition:opacity .45s steps(5)}
+</style>
+<main>
+ <div class="top"><span>FLORAL WAY®</span><button id="snd" aria-pressed="false">♪ 音樂關</button></div>
+ <div class="stage" id="app"></div>
+ <div class="demo" id="demo" hidden>試玩預覽：換一位客人，題目和書皮都會跟著換<div id="who"></div><div><button id="replay">再看一次開場</button></div></div>
+</main>
+<script>
+{
+/* ===== 題庫：原本 32 題，加上問卷版專用的新題（N 開頭），跟大眾版不重複 ===== */
+const BANK=[
+ {"id":"B1","q":"第一次見客戶、談合作，哪一套比較會讓對方信任你？","a":"挺版西裝套裝","b":"寬鬆外套＋休閒寬褲","ans":"a","why":"信任感，常常來自肩線和布料的挺度。不過挺版也分很多種，同一件西裝，有人穿起來可靠，有人穿起來反而像在硬撐。"},
+ {"id":"B2","q":"和第一次見面的朋友聚餐，哪一套比較容易讓人想親近？","a":"深紫色高領","b":"奶油黃圓領","ans":"b","why":"深色加上高領，會在無形中多一點距離感；明亮柔和的顏色、圓順的領口，讓人比較敢靠近。只是「柔和」到什麼程度，每張臉撐得住的不一樣。"},
+ {"id":"B3","q":"第一次見客戶，想讓對方記住你這個人，哪一套比較好？","a":"大面積潑墨印花＋鉚釘西裝","b":"柔和素色＋低調格紋西裝","ans":"b","why":"衣服太搶戲，別人記住的會是那件衣服。真正讓人記住的，是衣服把你這個人襯了出來。"},
+ {"id":"B4","q":"同一套衣服，哪一種看起來比較俐落、有精神？","a":"褲長在腳踝、袖口在手腕","b":"褲長拖地、袖子蓋住手","ans":"a","why":"長度停在手腕、腳踝，整個人就有「整理過」的精神感。差個一兩公分，感覺就完全不同，這也是試穿時最常被忽略的地方。"},
+ {"id":"B5","q":"你是主管，帶團隊去戶外 team building（走步道＋烤肉），哪一套既有領導感、又讓大家放得開？","a":"有質感的俐落休閒","b":"直接穿上班的西裝","ans":"a","why":"領導感不一定來自西裝。場合對了，乾淨俐落的休閒穿搭一樣撐得起份量，還多了好親近的感覺。"},
+ {"id":"B6","q":"去一間設計公司面試，哪一套比較能展現品味又不失禮？","a":"全套深色正式西裝＋公事包","b":"米色西裝外套＋白色直筒褲＋一個亮色包","ans":"b","why":"最正式不等於最適合。在重視品味的地方，得體之外，還要看得出一點「你自己的選擇」。"},
+ {"id":"B7","q":"參加孩子學校的家長會，哪一套比較親和又得體？","a":"皮革騎士外套＋短靴","b":"柔軟針織上衣＋直筒褲＋樂福鞋","ans":"b","why":"家長會要的是好溝通、可信任，柔軟的材質和中性色會讓人更放心。不過同樣是柔軟，有些人穿了溫和，有些人穿了反而沒精神。"},
+ {"id":"B8","q":"下班後的交流酒會，哪一套比較加分？","a":"同一套上班服，加一個讓人記住的小細節","b":"直接從辦公室過來，什麼都沒換","ans":"a","why":"交流場合，別人會先從外表找話題。一條絲巾、一件有顏色的針織衫，就是讓人開口的理由。"},
+ {"id":"H1","q":"哪一個顏色比較適合他們？","a":"偏暖的珊瑚橘","b":"偏冷的粉紫色","ans":"a","why":"同樣好看的顏色，放在不同膚色上，氣色可以差很多。很多人以為自己適合的顏色，實際比對後才發現剛好相反。"},
+ {"id":"H2","q":"同樣是深色，哪一張比較有精神？","a":"黑色高領","b":"深巧克力棕高領","ans":"b","why":"黑色不是每個人的安全色，有些人穿了反而顯得疲累、黑眼圈更明顯。換成深棕，一樣穩重，臉卻亮了起來。"},
+ {"id":"H3","q":"同樣是灰色，哪一張比較不顯累？","a":"帶藍的冷灰色","b":"帶一點米褐的暖灰色","ans":"a","why":"灰色也分冷暖。選錯方向，臉色容易偏黃、看起來憔悴；選對了，同樣是灰，整個人乾淨透亮。"},
+ {"id":"H4","q":"同樣是紅色領帶，哪一張整體比較協調？","a":"偏暖的磚紅色領帶＋金色耳環","b":"偏冷的酒莓紅領帶＋銀色耳環","ans":"b","why":"紅色也分冷暖，衣服、領帶和飾品在同一個方向，整體才會協調。這種差別，在室內燈光下最容易看走眼。"},
+ {"id":"H5","q":"哪一套配色看起來比較整齊、不雜亂？","a":"全身五種以上顏色","b":"大地色系，深淺變化不超過三種","ans":"b","why":"全身顏色控制在三種以內，看起來就整齊。至於是哪三種，才是穿搭真正有趣的地方。"},
+ {"id":"H6","q":"哪一張，你第一眼會先看到臉？","a":"亮色在上半身、靠近臉","b":"亮色在下半身","ans":"a","why":"眼睛會先被最亮的地方吸過去，亮色靠近臉，別人第一眼就看到你。當然，前提是那個亮色本身襯你。"},
+ {"id":"H7","q":"要站在米白色的牆前面拍照或上台簡報，哪一套比較不會被背景吃掉？","a":"全身米白、奶油色","b":"米白內搭＋駝色或深藍外套","ans":"b","why":"淺色站在淺色背景前，輪廓會融進牆裡。顏色不只看你，也要看你站在哪裡，這也是我們在拍形象照前一定會先確認的事。"},
+ {"id":"H8","q":"同一件冷粉色上衣，哪一張的唇色跟衣服比較搭？","a":"玫瑰色唇＋冷粉色上衣","b":"橘紅色唇＋冷粉色上衣","ans":"a","why":"唇色和衣服在同一個冷暖方向，整張臉才是一體的。很多人換了一支口紅就換了氣色，卻說不出為什麼。"},
+ {"id":"S1","q":"同一套衣服，哪一種穿法看起來腿比較長？","a":"上衣前端紮進去、看得到腰線","b":"上衣全部放外面、蓋過臀部","ans":"a","why":"腰線一出現，腿就從那裡開始算，所以紮衣服會讓腿變長。不過紮全部、紮一角還是不紮，換一副骨架，答案就不一樣。"},
+ {"id":"S2","q":"同一件外套，哪一個長度讓身形比例比較好？","a":"外套停在臀部最寬的地方","b":"外套停在腰線下方、臀部上緣","ans":"b","why":"下襬停在哪裡，視線就停在哪裡。外套剛好停在臀部最寬處，那一段就會被放大。"},
+ {"id":"S3","q":"哪一種領口讓肩寬看起來比較窄？","a":"橫向的一字露肩領／寬圓領","b":"V 領","ans":"b","why":"橫向的線條讓肩膀變寬，V 領的直線讓肩線收窄。V 要開多深才剛好，跟脖子和臉型都有關係。"},
+ {"id":"S4","q":"哪件外套穿起來比較不顯壯？","a":"麂皮外套，只有領口和袖口有毛絨","b":"整件都是蓬鬆的泰迪熊毛絨","ans":"a","why":"布料的厚度會直接加在身上，整件毛絨等於多穿了一圈。只在領口袖口點綴，一樣有暖度，身形卻俐落很多。"},
+ {"id":"S5","q":"哪一條褲子，讓腿看起來比較又長又直？","a":"貼腿的緊身褲","b":"高腰直筒褲","ans":"b","why":"很多人以為褲子越緊越顯瘦，但貼得太緊，反而會把身形的缺點都勾勒出來，比例也跟著跑掉。直筒褲讓線條從臀部直直落下，腿看起來反而又長又直。"},
+ {"id":"S6","q":"哪一張才是真正的「合身」？","a":"合身：順著身形，但留一點空間","b":"貼身：緊貼身體，出現拉扯皺褶","ans":"a","why":"合身不等於貼身，衣服跟身體之間要留一點空間，布料才會平順。這一點空間到底要留多少，是我們陪同採買時最常幫客人抓的細節。"},
+ {"id":"S7","q":"同樣是硬挺布料的大學T，哪一套看起來比較俐落、不顯壯？","a":"大落肩大學T＋緊身褲／束口工裝褲","b":"肩線剛好的大學T＋直筒西裝褲","ans":"b","why":"寬鬆不一定能遮，肩線掉太多、布料又硬，人反而會被衣服撐大。肩線停在哪裡，比寬鬆程度更重要。"},
+ {"id":"S8","q":"同一件衣服換成不同條紋，哪一件看起來比較修長？","a":"直條紋","b":"寬間距的橫條紋","ans":"a","why":"條紋會帶著視線走，直條拉長、寬橫條變寬。不過條紋的粗細和間距，也要跟一個人的骨架份量配合，同一件條紋衫不是每個人都適合。"},
+ {"id":"C1","q":"同一件寬版上衣，搭哪一件下身比例比較好？","a":"寬版上衣＋超寬的闊腿褲、大圓裙","b":"寬版上衣＋直筒褲、直筒裙","ans":"b","why":"上身寬，下身就收；上身收，下身才放。有鬆有收，比例自然就出來了。"},
+ {"id":"C2","q":"哪一套看起來比較「是一整套」？","a":"裙子和褲子的咖啡色，在包包和鞋子上再出現一次","b":"包包和鞋子的顏色，跟衣服沒有關係","ans":"a","why":"讓同一個顏色在配件上再出現一次，全身就像一整套。這是最簡單、也最容易馬上用上的一招。"},
+ {"id":"C3","q":"全身都是同一個色系，哪一套比較有層次？","a":"全身同一種布料","b":"粗針織、毛呢、丹寧、皮革和麂皮，混搭不同質感","ans":"b","why":"同色系最怕看起來平。搭配不同的材質，同一個顏色也能穿出層次感。"},
+ {"id":"C4","q":"有一件很喜歡的印花單品，哪一套的重點比較清楚？","a":"圖案下身＋素色上衣","b":"圖案下身＋另一個搶眼的重點（條紋、毛領）","ans":"a","why":"一套只要一個主角，主角太多就亂了。圖案配素色，視線才會落在你想強調的那一件。"},
+ {"id":"C5","q":"同樣是藍、白、黃三個顏色，哪一套看起來比較協調？","a":"三個顏色切得很碎，每一件都換色","b":"藍色為主、白色為輔、黃色只點綴一小塊","ans":"b","why":"顏色分成主角、配角和點綴，同樣三個顏色就會協調。主角該是哪個顏色，在不同人身上會有不同答案。"},
+ {"id":"C6","q":"同樣是白 T＋牛仔褲，哪一套看起來比較有用心？","a":"一樣的單品，加了幾個小細節","b":"直接穿上，沒有整理","ans":"a","why":"質感常常不是靠更貴的衣服，而是會「整理」衣服。紮一角、捲一摺、加一條皮帶，同一套就從隨便穿變成有在穿。"},
+ {"id":"C7","q":"同一個人，哪一件點點上衣看起來比較平衡？","a":"白底＋淡粉紅色點點","b":"白底＋鵝黃色點點","ans":"b","why":"衣服的顏色強度要跟人本身的對比感平衡，太淡會被人壓過去。我們在分析時，會先看一個人的對比感，再決定適合的顏色深淺。"},
+ {"id":"C8","q":"都混了休閒、甜美、正式、運動元素，哪一套混搭得比較有主次？","a":"一個主風格，其他元素只當小點綴","b":"每一種元素份量一樣重，互相搶戲","ans":"a","why":"好看的混搭有主有次，先決定誰當主角，其他元素只負責點綴。不是元素越多越好，而是清楚每一件在這套裡的角色。"},
+ {"id":"NS19","im":"N-19","wide":1,"q":"試穿西裝褲，哪一張才是真的合身？","a":"褲子平順、口袋平貼","b":"口袋撐開、胯部有橫紋","ans":"a","why":"口袋撐開、胯部有橫紋，通常是臀圍太緊。先選口袋能平貼的尺寸，腰鬆了再改。"},
+ {"id":"NB4","im":"N-4","q":"平常穿針織衫和休閒褲的人，想試試騎士外套，哪一套看起來比較像他自己？","a":"騎士外套＋平常的針織衫和休閒褲","b":"騎士外套＋工裝褲＋項鍊和褲鍊","ans":"a","why":"想嘗試新風格，先換一件就好。其他留著平常的單品，新的那件才會變成你的。"},
+ {"id":"NC17","im":"N-17","q":"已經有白襯衫和牛仔褲，再添哪一件外套比較實用？","a":"素面咖啡色外套","b":"藍綠格紋外套","ans":"a","why":"素面外套跟哪一件都好搭，格紋就要挑內搭。買之前先想三套，想不出來，就很容易一直掛著。"},
+ {"id":"NH20","im":"N-20","q":"同樣是一身米色，哪一套的線條比較清楚？","a":"米色腰帶","b":"深咖啡色腰帶","ans":"b","why":"同色穿一身，最怕每一件都一樣深。加一條深色腰帶，上下身分得開，線條就出來了。"},
+ {"id":"NC26","im":"N-26","q":"同樣的開襟衫和下身，哪一套看起來比較有變化？","a":"開襟衫扣好穿在身上","b":"開襟衫披在肩上，換一件內搭","ans":"b","why":"開襟衫也能變成配色的一部分。同一件衣服多一種用法，就多一套。"},
+ {"id":"NB28","im":"N-28","q":"想讓人覺得專業，又好親近，哪一套比較剛好？","a":"西裝外套＋白襯衫＋黑色皮鞋","b":"西裝外套＋燕麥色針織衫＋棕色樂福鞋","ans":"b","why":"西裝外套給專業感，柔軟的針織留一點親和，兩種印象才會同時被看到。"}
+];
+/* ===== 測驗選項 → 對應題目 =====
+   每個選項：類別｜客人選的原句｜題目（依序挑還沒出過的；N 開頭是新題）｜這句話跟題目的關係 */
+const SV={
+ s1:[['S','怎麼整個人看起來比例不太好、臃腫？','S1 S7','覺得比例不好，常常是衣服停的位置，不是身材。'],
+  ['H','整個人看起來灰灰的，好像少了點什麼。','H3','看起來灰灰的，可能是靠近臉的顏色沒有幫到你。'],
+  ['C','單看衣服都好看，但搭起來就怪怪的。','C2 C5','每一件都好看卻怪怪的，通常是單品之間沒有關聯。'],
+  ['B','好看是好看，但總覺得不像我。','NB4','好看卻不像自己，有時是一次換掉太多。'],null],
+ s3:[['B','人家穿好看就跟著買，但穿上身好像不是我。','C7','別人穿好看，還要看跟自己的五官和氣質合不合。'],
+  ['C','先買再說，回家再想要搭什麼。','C4','先買了喜歡的單品，接下來難的是讓它當主角。'],
+  ['H','這個顏色好喜歡……算了，還是拿黑、灰、白好搭。','H2 H3','黑、灰、白很好搭，但不一定每個人穿都有精神。'],
+  ['S','寬的怕顯胖、合身的又怕太緊，試穿到最後乾脆不買。','S6 S7','太寬和太緊中間，有一個剛剛好的位置。']],
+ s4:[['S','正式的衣服一穿，不是太緊就是太垮。','S2','正式的衣服最看尺寸和長度，差一點就很明顯。'],
+  ['H','穿太低調怕沒存在感，穿亮一點又怕太顯眼。','H6','亮色不一定顯眼，重點是放在哪裡、放多少。'],
+  ['C','翻來翻去，還是只有那一兩套能穿。','B8 C6','衣服不多也沒關係，同一套也能穿出不同的樣子。'],
+  ['B','穿起來太像業務員或太老氣……這不是我。','B6','要穿得得體，不一定要穿最正式的那一套。']],
+ s2:[['C','不會不好看啊，就很基本、很安全。','C6 C3','基本款不是問題，差別在有沒有多花一點心思。'],
+  ['H','你好像每次都穿差不多的顏色欸。','C3','常穿同一種顏色也可以，只是要穿出層次。'],
+  ['B','你看起來好兇，或好孩子氣。','B2 B7','別人的第一印象，常常來自衣服的顏色和質感。'],
+  ['S','這件好像有點撐不起來，或有點顯壯。','S4','顯不顯壯，看的是衣服本身，不只是身材。']],
+ s5:[['C','衣服堆成山，常穿的卻只有那五件。','NC17','常穿的只有幾件，多半是其他件跟它們搭不起來。'],
+  ['B','風格大雜燴，完全看不出我到底喜歡什麼。','C8','喜歡很多種風格沒關係，先決定誰是主角。'],
+  ['S','好多件其實不合身，吊牌都還在。','NS19 S2','買的時候覺得可以，問題常常藏在沒注意到的地方。'],
+  ['H','同一個顏色的衣服買了好幾件，自己都沒發現。','NH20','同一個顏色買太多件，搭在一起容易糊成一片。']],
+ s6:[['S','怎麼看起來比本人胖、又矮？','S8','照片會放大比例，連條紋的方向都會影響高矮胖瘦。'],
+  ['H','跟大家站在一起，我好像變成背景了。','H7','會變成背景，有時是衣服跟周圍的顏色太接近。'],
+  ['C','整套看起來好雜，沒有搭在一起。','H5','看起來雜，通常是搶眼的東西太多。'],
+  ['B','看起來不太像我想給人的感覺。','B3 B1','想給人什麼感覺，要先看別人第一眼記住了什麼。']],
+ s7:[['H','想嘗試更多顏色，而且自然、不突兀。','C5','想多用顏色又不突兀，關鍵在每個顏色的份量。'],
+  ['C','現有的衣服就能搭出很多套，不用一直買新的。','NC26','不用買新的，換個穿法，同樣的單品就不一樣。'],
+  ['S','衣服穿上身剛剛好，不用一直拉、一直調整。','S6 S7 S2','穿上身剛剛好，看的是肩線、長度和留多少空間。'],
+  ['B','別人一眼就看出我是怎樣的人。','NB28','想同時給人專業和親切，可以讓不同單品各負責一種。']]};
+const LEAD={s2:'朋友最常對你說',s7:'你的穿搭願望是'};
+const Q9=['我大概知道自己適合什麼，但心裡還是覺得不踏實。','我想要有自己的判斷力，不再一下就腦波弱。','我喜歡自己慢慢摸索，雖然會踩雷，但很有樂趣。','我知道要改變，但需要有人推我一把。'];
+const ST={B:'萌芽期',H:'初綻期',S:'含苞期',C:'成束期'},SN={B:'向光尋路的你',H:'等待上色的你',S:'正在舒展姿態的你',C:'手握繁花的你'},CAT={B:'風格',H:'顏色',S:'比例',C:'搭配'};
+const ORD=['s1','s3','s4','s2','s5','s6','s7'],N=7;
+
+/* 網址代碼：#k-時期＋s1 s3 s4 s2 s5 s6 s7 q9 的選項編號（x＝沒答或選其他）-名字
+   例：#k-S0310000x-小安。沒有代碼就進試玩預覽 */
+const DEMO=[{n:'小安',c:'S03132000'},{n:'Mia',c:'H12011100'},{n:'阿哲',c:'B30323133'},{n:'Joanne',c:'C21200211'}];
+const parse=(code,name)=>{const m=/^([BHSC])([0-4x]{8})$/.exec(code||'');if(!m)return null;
+ const v=[...m[2]].map(x=>x==='x'?-1:+x);return{k:m[1],a:Object.fromEntries(ORD.map((id,i)=>[id,v[i]])),q9:v[7],name:(name||'').slice(0,16)}};
+const fromURL=()=>{const m=/^#k-(\w{9})(?:-(.*))?$/.exec(location.hash);if(!m)return null;let n='';try{n=decodeURIComponent(m[2]||'')}catch(e){}return parse(m[1],n)};
+const byId=Object.fromEntries(BANK.map(q=>[q.id,q]));
+const pic=(q,s)=>{const [n,x]=(q.im||q.id).split('|');return`img/${n}${s}${x||''}.jpg`};
+const plan=P=>{const used=new Set(),out=[];
+ const take=(k,pref)=>{const ok=pref.filter(i=>!used.has(i)),id=ok[0]||BANK.map(q=>q.id).find(i=>!used.has(i)&&i[0]===k);used.add(id);return id};
+ ORD.forEach(id=>{const o=SV[id][P.a[id]];if(o)out.push({id:take(o[0],o[2].split(' ')),cat:o[0],lead:LEAD[id]||'還記得嗎？你在測驗裡選了',said:o[1],br:o[3]})});
+ while(out.length<N)out.push({id:take(P.k,[]),cat:P.k,lead:'這一頁來自',said:ST[P.k]+'的人最常卡住的地方',br:''});
+ return out};
+
+/* ===== 像素貼紙 ===== */
+const CO={o:'#F28DA8',a:'#C9B8E6',w:'#fff',k:'#2C3E50',g:'#6fb896',y:'#f3dc8c',r:'#e2718f',b:'#7f93c9'};
+const px=rows=>{let r='';rows.forEach((w,y)=>[...w].forEach((c,x)=>{if(c!=='.')r+=`<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${CO[c]}"/>`}));return`<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
+const IC={
+ yes:px(["....ooooo....",".aa.ooooo.aa.","aaaa.ooo.aaaa",".aaawwwwwaaa.","..awwwwwwwa..","ooowwkwkwwooo","ooowwwwwwwooo","ooowkwwwkwooo","..awwkkkwwa..",".aaawwwwwaaa.","aaaa.ooo.aaaa",".aa.ooooo.aa.","....ooooo...."]),
+ hunch:px([".....yy......","....yyyy.....","...yyrryy....","...yrrrry....","...yrrrry....","....rrrr.....","....gggg.....",".....gg......",".gg..gg......",".ggg.gg..gg..","..gggggggg...","....ggg......",".....gg......"]),
+ blind:px(["..rrrrrrrrr..","..rwwwwwwwr..","..rwwkkkwwr..","..rwkwwwkwr..","..rwwwwwkwr..","..rwwwkkwwr..","..rwwwkwwwr..","..rwwwwwwwr..","..rwwwkwwwr..","..rrrrrrrrr..","..rrrr.rrrr..","..rrr...rrr..","..rr.....rr.."]),
+ unsure:px(["....bbbbb....","..bbwwwwwbb..",".bwwwwwwwwwb.",".bwwwwwwwwwb.","bwwwwwwwwwwwb","bwwkkwwwkkwwb","bwwwwwwwwwwwb",".bwwwwwwwwwb.",".bbwwwwwwwbb.","...bbbbbbbb..",".........bbb.","..........bbb","...........bb"])};
+/* 品牌八瓣花：兩色輪替，封面和桌面都用 */
+const flower=(a,b)=>px(["....11111....",".22.11111.22.","2222.111.2222",".222wwwww222.","..2wwwwwww2..","111wwkwkww111","111wwwwwww111","111wkwwwkw111","..2wwkkkww2..",".222wwwww222.","2222.111.2222",".22.11111.22.","....11111...."].map(r=>r.replace(/1/g,a).replace(/2/g,b)));
+Object.assign(CO,{P:'#F28DA8',G:'#9AD1B8',U:'#B5D6F0',V:'#C9B8E6',Y:'#EBF5C6',R:'#F3DCE4'});
+const FLP={B:['PY','VU','UR','YP'],H:['UY','VR','GY','YU'],S:['PY','GU','UP','YG'],C:['PR','GY','VU','YP']},FLS=['left:34px;bottom:18px;width:38px','right:14px;bottom:18px','left:54px;top:138px;width:38px;z-index:1','right:32px;top:150px;width:34px;z-index:1'];
+const desk=()=>{const g=(x,y,s,o)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity="${o}"><path d="M4 0h5v4h-5zM4 9h5v4h-5zM0 4h4v5h-4zM9 4h4v5h-4zM1 1h3v3h-3zM9 1h3v3h-3zM1 9h3v3h-3zM9 9h3v3h-3z"/></g>`;
+ document.body.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" shape-rendering="crispEdges">${g(18,20,3,.75)}${g(108,104,4,.6)}</svg>`)}")`};
+const KIND={yes:['看出來了','很確定，也選對了'],hunch:['看出來了','用猜的也選對，代表你有感覺'],unsure:['原來差在這裡','這個地方本來就不明顯，不確定很正常'],blind:['原來差在這裡','你當時很確定，這種最值得記下來']};
+IC.hunch=IC.yes;IC.unsure=IC.blind;
+
+/* ===== 音樂：音樂盒版，預設關 ===== */
+let ac=null,on=false,tm=null,step=0;
+const tone=(n,t,d,ty='sine',v=.07)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)};
+const ML=[72,0,76,0,79,0,76,0,74,0,77,0,81,0,79,0,76,0,79,0,84,0,83,0,81,0,77,0,74,0,0,0],BA=[48,0,0,0,55,0,0,0,50,0,0,0,57,0,0,0,52,0,0,0,57,0,0,0,53,0,0,0,55,0,0,0];
+const beat=()=>{const t=ac.currentTime+.05,m=ML[step%32],b=BA[step%32];if(m){tone(m,t,.9,'sine',.06);tone(m+12,t,.35,'triangle',.018)}if(b)tone(b,t,1.4,'triangle',.05);step++};
+const sfx=l=>{if(on)l.forEach((n,i)=>tone(n,ac.currentTime+.02+i*.09,.3,'triangle',.08))};
+/* 翻頁聲：紙被掀起的沙沙聲（由低到高），接著輕輕落下 */
+const paper=(c,out,t)=>{const n=c.sampleRate*.6|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let g=1;for(let i=0;i<n;i++){if(i%90===0)g=.35+Math.random()*.65;d[i]=(Math.random()*2-1)*g}
+ const sw=(at,len,f0,f1,v,q)=>{const s=c.createBufferSource(),bp=c.createBiquadFilter(),lp=c.createBiquadFilter(),e=c.createGain();s.buffer=b;bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f0,t+at);bp.frequency.exponentialRampToValueAtTime(f1,t+at+len);lp.type='lowpass';lp.frequency.value=5200;e.gain.setValueAtTime(.0001,t+at);e.gain.linearRampToValueAtTime(v,t+at+len*.5);e.gain.linearRampToValueAtTime(.0001,t+at+len);s.connect(bp).connect(lp).connect(e).connect(out);s.start(t+at,at%.2,len+.02)};
+ sw(0,.26,900,3000,.1,.8);sw(.2,.16,2600,1300,.06,.9);sw(.35,.09,520,300,.09,1.1)};
+const flipS=()=>{if(on)paper(ac,ac.destination,ac.currentTime+.01)};
+const sndB=document.getElementById('snd');
+const setSnd=v=>{if(v){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){v=false}}on=v;clearInterval(tm);if(v)tm=setInterval(beat,190);sndB.textContent=v?'♪ 音樂開':'♪ 音樂關';sndB.setAttribute('aria-pressed',v)};
+sndB.onclick=()=>setSnd(!on);
+document.addEventListener('visibilitychange',()=>{if(on){clearInterval(tm);if(!document.hidden)tm=setInterval(beat,190)}});
+
+/* ===== 遊戲 ===== */
+const app=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const eve=(n,t,c='')=>`<div class="host ${c}"><img src="img/eve-${n}.png" alt="Evelyn 小人"><p>${t}</p></div>`;
+let G={d:0,ph:'intro',i:0,log:[],pick:null},P,L;
+const real=fromURL();desk();
+/* 正式網址沒有帶代碼時，不顯示試玩客人，改請對方先做測驗 */
+const LIVE=/github\.io$/.test(location.hostname)&&location.hash!=='#demo';
+addEventListener('hashchange',()=>{if(/^#(k-|demo)/.test(location.hash))location.reload()});
+const gate=()=>{app.innerHTML=`<div class="cover pxc"><h1 id="ti">你的穿搭花期</h1><p class="sub">找出你的穿搭盲點</p><div class="plate pxc"><img src="img/type-B.png" alt=""></div><p class="in pxc">這本花期是依照每個人的測驗答案準備的。先花 3 分鐘完成穿搭測驗，就會有一本屬於你的。</p><a class="btn pxc" href="https://floralway.github.io/style-quiz/">先做穿搭測驗</a></div>`};
+const load=()=>{P=real||parse(DEMO[G.d].c,DEMO[G.d].n);L=plan(P);document.documentElement.dataset.k=P.k};
+const tabs=()=>`<div class="tabs" aria-label="第 ${Math.min(G.i+1,N)} 頁，共 ${N} 頁">${L.map((_,i)=>`<i class="${G.ph!=='end'&&i===G.i?'now':G.log[i]?'done':''}">${G.log[i]?IC[G.log[i]]:i+1}</i>`).join('')}</div>`;
+const kindOf=(ok,sure)=>ok?(sure?'yes':'hunch'):(sure?'blind':'unsure');
+
+const cover=()=>{app.innerHTML=`<div class="cover pxc" id="cv">${FLP[P.k].map((c,i)=>`<i class="fl" style="${FLS[i]}" aria-hidden="true">${flower(c[0],c[1])}</i>`).join('')}<h1 id="ti">${P.name?esc(P.name)+' 的':'你的'}穿搭花期</h1><p class="sub">找出你的穿搭盲點</p>
+ <div class="plate pxc"><img src="img/type-${P.k}.png" alt=""><b>${ST[P.k]}</b><span>${SN[P.k]}</span></div>
+ <p class="in pxc">一共 ${N} 頁，每一頁都從你在測驗裡選的那句話開始。</p>
+ <button class="btn pxc" id="go">♪ 開音樂翻開</button><button class="quiet" id="gq">安靜翻開</button></div>`;
+ /* 名字再長也維持一行 */
+ const fit=()=>{const e=document.getElementById('ti');if(!e)return;let z=38;e.style.fontSize=z+'px';while(z>16&&e.scrollWidth>e.clientWidth)e.style.fontSize=--z+'px'};fit();document.fonts?.ready.then(fit);
+ const open=m=>{if(m)setSnd(true);flipS();document.getElementById('cv').classList.add('open');setTimeout(()=>{G.ph='q';draw(1)},650)};
+ document.getElementById('go').onclick=()=>open(1);document.getElementById('gq').onclick=()=>open(0)};
+
+/* ===== 開場動畫（全部用程式畫的像素圖，240 格高） ===== */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);return c};
+/* 把形狀畫進格子，再自動描邊 */
+const Sprite=(w,h,k)=>{const W=Math.ceil(w*k)+2,H=Math.ceil(h*k)+2,g=new Array(W*H).fill(null);
+ const set=(x,y,c)=>{if(x>=0&&y>=0&&x<W&&y<H)g[y*W+x]=c};
+ const S={
+  E(cx,cy,rx,ry,c,sh,clip){cx=cx*k+1;cy=cy*k+1;rx*=k;ry*=k;for(let y=Math.floor(cy-ry);y<=cy+ry;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++){const a=(x+.5-cx)/rx,b=(y+.5-cy)/ry;if(a*a+b*b<=1&&(!clip||clip((x-1)/k,(y-1)/k)))set(x,y,sh&&a*.7+b*.75>.52?sh:c)}},
+  Q(p,c,sh){const q=p.map(([x,y])=>[x*k+1,y*k+1]),ys=q.map(v=>v[1]);for(let y=Math.floor(Math.min(...ys));y<Math.max(...ys);y++){const xs=[];q.forEach((a,i)=>{const b=q[(i+1)%q.length],Y=y+.5;if((a[1]<=Y)!==(b[1]<=Y))xs.push(a[0]+(Y-a[1])*(b[0]-a[0])/(b[1]-a[1]))});xs.sort((m,n)=>m-n);for(let i=0;i+1<xs.length;i+=2){const x0=Math.round(xs[i]),x1=Math.round(xs[i+1]);for(let x=x0;x<x1;x++)set(x,y,sh&&x>x0+(x1-x0)*.76?sh:c)}}},
+  R(x,y,w2,h2,c){const x0=Math.round(x*k+1),y0=Math.round(y*k+1),a=Math.max(1,Math.round(w2*k)),b=Math.max(1,Math.round(h2*k));for(let j=0;j<b;j++)for(let i=0;i<a;i++)set(x0+i,y0+j,c)},
+  ring(cx,cy,r,c){cx=cx*k+1;cy=cy*k+1;r*=k;for(let i=0;i<64;i++){const a=i/32*Math.PI;set(Math.floor(cx+Math.cos(a)*r),Math.floor(cy+Math.sin(a)*r),c)}},
+  out(line){const c=mk(W,H),x=c.getContext('2d');for(let j=0;j<H;j++)for(let i=0;i<W;i++){let v=g[j*W+i];if(!v&&((i&&g[j*W+i-1])||(i<W-1&&g[j*W+i+1])||(j&&g[(j-1)*W+i])||(j<H-1&&g[(j+1)*W+i])))v=line;if(v){x.fillStyle=v;x.fillRect(i,j,1,1)}}return c}};
+ return S};
+/* 管家老奶奶：64×128。pose: front / back / hold */
+const gCache={};
+const granny=(k,o)=>{const key=[k.toFixed(2),o.pose,o.step|0,o.talk|0,o.blink|0,o.c].join();if(gCache[key])return gCache[key];
+ const s=Sprite(64,130,k),H1='#eef0f4',H2='#c9cfdb',SK='#ffdcc4',SK2='#f3bda2',NV='#3d5068',NV2='#2c3e50',WH='#fbfcfd',WH2='#dbe2ea',GD='#d9a94e',ft=[0,-3,0,3][o.step|0];
+ s.E(25,124+Math.min(0,ft),6,4,'#6b4636','#4c3026');s.E(39,124-Math.max(0,ft),6,4,'#6b4636','#4c3026');
+ s.Q([[22,78],[42,78],[52,119],[48,122],[16,122],[12,119]],NV,NV2);
+ s.Q([[21,57],[43,57],[45,82],[19,82]],NV,NV2);
+ if(o.pose==='back'){s.E(20,72,5.5,14,NV2);s.E(44,72,5.5,14,NV2);s.R(19,80,26,3,WH);s.E(27,86,6,4,WH,WH2);s.E(37,86,6,4,WH,WH2);s.R(30,86,2,18,WH);s.R(33,86,2,15,WH2);
+  if(o.reach){s.E(45,56,4.5,13,NV);s.E(46,43,4,4,SK)}}
+ else{
+  s.Q([[24,82],[40,82],[46,115],[18,115]],WH,WH2);s.Q([[26,60],[38,60],[40,82],[24,82]],WH,WH2);s.R(19,80,26,3,WH2);
+  s.Q([[24,55],[32,62],[27,66],[20,58]],WH);s.Q([[40,55],[32,62],[37,66],[44,58]],WH);
+  s.Q([[24,60],[32,64],[24,69]],o.c);s.Q([[40,60],[32,64],[40,69]],o.c);s.R(30.5,62.5,3,3,o.c2);
+  if(o.pose==='hold'){s.E(18,70,5.5,12,NV,NV2);s.E(46,70,5.5,12,NV,NV2);
+   s.R(19,72,26,21,mix(o.c,'#2c3e50',.45));s.R(20,72,25,20,o.c);s.R(20,72,3,20,mix(o.c,'#2c3e50',.3));s.E(34,82,5,5,'#fff');s.R(31.5,81,1.5,1.5,NV2);s.R(35,81,1.5,1.5,NV2);s.E(19,85,4,4,SK,SK2);s.E(46,85,4,4,SK,SK2)}
+  else{s.E(18,70,5.5,13,NV,NV2);s.E(46,70,5.5,13,NV,NV2);s.Q([[14,76],[22,74],[30,83],[25,88]],NV,NV2);s.Q([[50,76],[42,74],[34,83],[39,88]],NV2);s.E(27,85,3,3.4,WH);s.E(37,85,3,3.4,WH);s.E(32,86,5,4,SK,SK2)}}
+ /* 頭 */
+ s.E(32,9,10,9,H1,H2);s.R(23,15,18,2,o.c);
+ s.E(32,34,24,21,H1,H2);
+ if(o.pose==='back'){s.E(32,34,23,20,H1,H2);for(const x of[20,28,36,44])s.R(x,22,1,22,H2);return gCache[key]=s.out('#33415a')}
+ s.E(9.5,41,3.5,4.5,SK,SK2);s.E(54.5,41,3.5,4.5,SK,SK2);s.E(9.5,47,2,2,'#fff');s.E(54.5,47,2,2,'#fff');
+ s.E(32,38,20,17.5,SK);
+ s.E(20,23,15,9,H1,H2,(x,y)=>y<30);s.E(44,23,15,9,H1,H2,(x,y)=>y<30);s.R(31.5,15,1,8,H2);
+ s.E(16,46,4.5,2.8,'#ffb3b3');s.E(48,46,4.5,2.8,'#ffb3b3');
+ for(const x of[23,41]){s.E(x,39.5,7,6.5,'#fff3ea');s.ring(x,39.5,7,GD);
+  if(o.blink){s.R(x-3,40,1.4,1.4,NV2);s.R(x-2,39,4,1.2,NV2);s.R(x+2,40,1.4,1.4,NV2)}
+  else{s.E(x,40.3,2.2,2.9,NV2);s.R(x-.2,38.3,1.4,1.4,'#fff')}
+  s.R(x-3,30.5,6,1.2,H2)}
+ s.R(30,38.5,4,1,GD);s.R(12.5,44,2,1,SK2);s.R(49.5,44,2,1,SK2);s.R(24.5,46.5,1.1,2.4,'#dd9c82');s.R(38.6,46.5,1.1,2.4,'#dd9c82');s.R(31,44,2,1.3,SK2);
+ if(o.talk)s.E(32,49.5,3.6,2.8,'#b84a5a');else{s.R(27,48,1,1,'#a8505a');s.R(28,49,1,1,'#a8505a');s.R(29,50,6,1,'#a8505a');s.R(35,49,1,1,'#a8505a');s.R(36,48,1,1,'#a8505a')}
+ return gCache[key]=s.out('#33415a')};
+
+const intro=()=>{document.body.style.overflow='hidden';app.innerHTML='';
+ const css=getComputedStyle(document.documentElement),c1=css.getPropertyValue('--c').trim(),c2=css.getPropertyValue('--s').trim(),dk=css.getPropertyValue('--d').trim();
+ const box=document.createElement('div');box.className='intro';
+ box.innerHTML=`<canvas></canvas><div class="talk" hidden aria-live="polite"><small>花路管家奶奶</small><span></span><i>▼</i></div><button class="btn pxc op" hidden>打開冊子</button><button class="snd2">${on?'♪ 音樂開':'♪ 音樂關'}</button><button class="skip">略過 ▶</button>`;
+ document.body.appendChild(box);
+ const cv=box.querySelector('canvas'),x=cv.getContext('2d'),talk=box.querySelector('.talk'),tx=talk.querySelector('span'),op=box.querySelector('.op'),H=240;
+ let W=111,room,wall,doorTex,cx;
+ const R=(g,c,a,b,w,h)=>{g.fillStyle=c;g.fillRect(Math.round(a),Math.round(b),Math.round(w),Math.round(h))};
+ const FLW=["..11..","122221","12ww21","12ww21","122221","..11.."];
+ const flw=(g,a,b,p,q)=>FLW.forEach((r,j)=>[...r].forEach((c,i)=>{if(c!=='.')R(g,c==='1'?p:c==='2'?q:'#fff',a+i,b+j,1,1)}));
+ const DW=62,DH=126,DB=212;/* 門寬、門高、門底 */
+ const arch=(i,w)=>{const r=w/2,d=Math.abs(i+.5-r);return Math.round((r-Math.sqrt(Math.max(0,r*r-d*d)))*.55)};
+ const build=()=>{W=Math.max(100,Math.round(H*innerWidth/innerHeight));cv.width=W;cv.height=H;cx=Math.round(W/2);x.imageSmoothingEnabled=false;let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  /* 室內 */
+  room=mk(W,H);let g=room.getContext('2d');const w1=mix(c2,'#ffffff',.35),w2=mix(c2,'#ffffff',.15),WD='#b98258',WD2='#8f5d3c',WD3='#d9a87c';
+  R(g,w1,0,0,W,152);for(let i=cx%12;i<W;i+=12)R(g,w2,i,0,5,152);R(g,'#f8f9fa',0,126,W,26);R(g,mix(c1,'#ffffff',.4),0,124,W,2);for(let i=cx%16;i<W;i+=16)R(g,'#e3e7ec',i,130,1,18);R(g,'#d5dbe3',0,150,W,2);
+  R(g,WD3,0,152,W,88);for(let j=0,y=152;y<H;j++){const h=5+j*2;R(g,'#c8946a',0,y,W,1);for(let i=(j%2?10:30)+cx%40-40;i<W;i+=40+j*6)R(g,'#c8946a',i,y,1,h);y+=h}
+  for(let y=-20;y<=20;y++){const r=Math.sqrt(1-y*y/400)*50;R(g,Math.abs(y)>17?dk:c1,cx-r,206+y,r*2,1);if(Math.abs(y)<15)R(g,mix(c1,'#ffffff',.45),cx-r+5,206+y,r*2-10,1)}
+  const shelf=(sx,sw)=>{R(g,WD2,sx-2,34,sw+4,120);R(g,'#6f452c',sx,38,sw,112);R(g,WD,sx-3,32,sw+6,4);const cols=[c1,c2,dk,'#9AD1B8','#EBF5C6','#C9B8E6','#F3DCE4','#F28DA8','#B5D6F0','#5B6B9E','#D4B2C2'];
+   for(let j=0;j<4;j++){const by=64+j*28;for(let i=sx+1;i<sx+sw-3;){const bw=2+Math.floor(rn()*3),bh=15+Math.floor(rn()*7),c=cols[Math.floor(rn()*cols.length)];if(rn()<.1){i+=3;continue}R(g,c,i,by-bh,bw,bh);R(g,mix(c,'#2c3e50',.25),i+bw-1,by-bh,1,bh);R(g,'#ffffff',i,by-bh+3,bw-1,1);i+=bw}R(g,WD,sx,by,sw,3)}};
+  shelf(cx+8,44);if(W>190){shelf(cx+66,44);shelf(cx+124,44)}
+  const win=wx=>{R(g,WD2,wx-2,44,38,52);R(g,'#dff1fb',wx,46,34,48);R(g,'#bfe3c4',wx,82,34,12);R(g,'#ffffff',wx+4,52,12,3);R(g,'#ffffff',wx+18,60,12,3);R(g,WD,wx+16,46,2,48);R(g,WD,wx,69,34,2);for(let j=0;j<54;j++){R(g,c1,wx-7,42+j,8-j/12,1);R(g,c1,wx+33+j/12,42+j,8-j/12,1)}R(g,WD2,wx-9,41,52,2);R(g,WD,wx-4,95,42,3);flw(g,wx+2,88,'#F28DA8','#ffd9e2');flw(g,wx+13,87,'#C9B8E6','#efe6fb');flw(g,wx+24,88,'#ffffff','#EBF5C6')};
+  win(cx-46);if(W>190)win(cx-106);if(W>300)win(cx-166);
+  /* 門板 */
+  doorTex=mk(DW,DH);g=doorTex.getContext('2d');for(let i=0;i<DW;i++){const a=arch(i,DW),e=i<3||i>=DW-3,pl=Math.floor((i-3)/8),cc=e?WD2:(i-3)%8===0?'#8f5d3c':pl%2?'#b98258':'#c08a5f';R(g,cc,i,a,1,DH-a);R(g,WD2,i,a,1,3)}
+  for(let i=0;i<70;i++)R(g,'#a8744c',4+rn()*(DW-9),20+rn()*(DH-26),1,3+rn()*7);
+  for(const y of[34,96]){R(g,'#4b5568',3,y,26,4);R(g,'#7c879b',3,y,26,1);R(g,'#4b5568',29,y+1,3,2)}
+  const LOGO=["....11111....",".22.11111.22.","2222.111.2222",".222wwwww222.","..2wwwwwww2..","111wwkwkww111","111wwwwwww111","111wkwwwkw111","..2wwkkkww2..",".222wwwww222.","2222.111.2222",".22.11111.22.","....11111...."];
+  LOGO.forEach((r,j)=>[...r].forEach((c,i)=>{if(c!=='.')R(g,{1:c1,2:c2,w:'#fff',k:'#2c3e50'}[c],18+i*2,46+j*2,2,2)}));
+  R(g,'#8a6420',50,78,6,8);R(g,'#f0c766',51,78,4,5);R(g,'#fff3cf',52,79,1,1);
+  /* 門外牆面，中間挖空 */
+  wall=mk(W,H);g=wall.getContext('2d');const b1=mix(c1,'#ffffff',.28),b2=mix(c1,'#ffffff',.48),b3=mix(c1,'#ffffff',.12);
+  R(g,b3,0,0,W,DB);for(let j=0;j*11<DB;j++)for(let i=-1;i*22<W+22;i++)R(g,rn()<.3?b1:b2,i*22+(j%2?11:0)+1+(cx%22)-11,j*11+1,20,9);
+  R(g,'#dfe4ea',0,DB,W,H-DB);for(let i=0;i<W;i+=18)R(g,'#c5cdd7',i+cx%18,DB+10,1,30);R(g,'#c5cdd7',0,DB+9,W,1);
+  const dl=cx-DW/2,dt=DB-DH;
+  for(let i=-6;i<DW+6;i++){const a=i<0||i>=DW?arch(0,DW)+(i<0?-i:i-DW+1):arch(i,DW);R(g,'#f8f9fa',dl+i,dt+a-6,1,DB-dt-a+6);R(g,'#c5cdd7',dl+i,dt+a-6,1,1)}
+  R(g,'#c5cdd7',dl-6,dt+18,1,DH-18);R(g,'#c5cdd7',dl+DW+5,dt+18,1,DH-18);
+  R(g,'#f8f9fa',dl-12,DB-1,DW+24,6);R(g,'#b3bdc9',dl-12,DB+5,DW+24,2);
+  /* 藤花 */
+  for(let i=0;i<46;i++){const a=i/45*Math.PI,r=40+rn()*7,px1=cx-Math.cos(a)*r,py=dt+24-Math.sin(a)*(r-10)+rn()*4;R(g,rn()<.5?'#6fb896':'#8ccbaa',px1-3,py-2,6,4)}
+  for(let i=0;i<11;i++){const a=i/10*Math.PI,pal=[['#F28DA8','#ffd9e2'],['#C9B8E6','#efe6fb'],['#ffffff','#EBF5C6'],['#B5D6F0','#e6f2fb']][i%4];flw(g,cx-Math.cos(a)*44-3,dt+20-Math.sin(a)*33,pal[0],pal[1])}
+  for(const s of[-1,1]){const px1=cx+s*46-7;R(g,'#8E9AAB',px1,DB-8,14,13);R(g,'#5B6B9E',px1-1,DB-9,16,3);for(let i=0;i<14;i++)R(g,i%2?'#6fb896':'#8ccbaa',px1-2+rn()*14,DB-30+rn()*20,4,4);flw(g,px1-1,DB-28,'#F28DA8','#ffd9e2');flw(g,px1+7,DB-34,'#ffffff','#EBF5C6');flw(g,px1+5,DB-20,'#C9B8E6','#efe6fb')}
+  for(const s of[-1,1])if(W>150){const lx=cx+s*62;R(g,'#4b5568',lx-1,96,2,6);R(g,'#4b5568',lx-5,102,10,2);R(g,'#ffe9a8',lx-4,104,8,11);R(g,'#4b5568',lx-5,115,10,2)}
+  g.globalCompositeOperation='destination-out';for(let i=0;i<DW;i++){const a=arch(i,DW);g.fillRect(dl+i,dt+a,1,DH-a)}g.globalCompositeOperation='source-over'};
+ build();
+ const quiet=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ /* 劇本：每一步 [名稱, 毫秒]；0＝等客人點 */
+ const nm=P.name?P.name+'，':'';
+ const SCR=[['door',1300],['open',2600],['enter',1700],['come',2300],['t1',0],['t2',0],['go',1700],['take',1000],['back',1900],['desk',900],['put',800],['t3',0]];
+ const TXT={t1:nm+'我等你很久了。',t2:'稍等我一下……',t3:'這是 Evelyn 老師特別為你準備的，\n打開看看。'};
+ let i=quiet?11:0,t0=performance.now(),raf=0,done=false,lastF=-1;
+ const ez=t=>t<.5?2*t*t:1-(2-2*t)**2/2,cl=t=>Math.max(0,Math.min(1,t)),lr=(a,b,t)=>a+(b-a)*t;
+ const next=()=>{if(i>=SCR.length-1)return;i++;t0=performance.now();const n=SCR[i][0];if(on){const t=ac.currentTime;if(n==='open'){tone(45,t,.5,'sawtooth',.025);tone(48,t+.5,.6,'sawtooth',.02);tone(44,t+1.2,.7,'sawtooth',.02)}if(n==='take'||n==='put')sfx([76,79,84]);if(n==='t1'||n==='t2'||n==='t3')sfx([72,76])}};
+ const shut=()=>{if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener('resize',build);document.body.style.overflow='';G.ph='cover';draw();box.classList.add('out');setTimeout(()=>box.remove(),460)};
+ const gr=(gx,fy,k,o)=>{const s=granny(Math.round(k*25)/25,{c:c1,c2:dk,...o});x.fillStyle='rgba(44,62,80,.18)';x.fillRect(Math.round(gx-20*k),Math.round(fy-2),Math.round(40*k),Math.max(2,Math.round(4*k)));x.drawImage(s,Math.round(gx-s.width/2),Math.round(fy-s.height+(o.step%2?-1:0)))};
+ const table=u=>{const y=Math.round(lr(H+4,186,u)),w=Math.min(W+20,190),l=Math.round(cx-w/2);R(x,'#9a6543',l,y,w,22);R(x,'#c08a5f',l,y,w,2);for(let j=6;j<22;j+=6)R(x,'#875437',l+(j*5)%17,y+j,w-30,1);R(x,'#5e3a26',l,y+22,w,3);R(x,'#7b4c32',l+3,y+25,w-6,H);R(x,'#5e3a26',l+12,y+31,w-24,1);return y};
+ const book=(bx,by,lift)=>{const hw=28;x.fillStyle='rgba(44,62,80,.25)';x.fillRect(bx-hw-1,by+13,hw*2+5,3);const y=by-lift;for(let j=0;j<15;j++){const w=hw-5+j*.36;R(x,c1,bx-w,y+j-2,w*2,1);R(x,dk,bx-w,y+j-2,4,1)}R(x,'#fff',bx-hw+1,y+13,hw*2-1,2);R(x,dk,bx-hw,y+15,hw*2,1);R(x,'#f8f9fa',bx-14,y+1,30,9);R(x,'#8E9AAB',bx+3,y+3,9,1);R(x,'#8E9AAB',bx+3,y+6,7,1);flw(x,bx-9,y+2,'#F28DA8','#ffd9e2')};
+ const frame=now=>{if(done)return;const [n,ms]=SCR[i],el=now-t0,u=ms?cl(el/ms):1,fr=now/170|0,bl=(now%3600)<150;
+  x.drawImage(room,0,0);
+  /* 窗光裡的浮塵 */
+  for(let d=0;d<9;d++){const a=now/2600+d*1.7;R(x,'rgba(255,255,255,.8)',cx-44+d*11+Math.sin(a)*5,70+((d*23+now/90)%80),1,1)}
+  const far=[cx-4,158,.42],near=[cx,226,1],shf=[cx+18,168,.56];const at=(a,b,t)=>[lr(a[0],b[0],t),lr(a[1],b[1],t),lr(a[2],b[2],t)];
+  const st=fr%4;let tk=0;const full=TXT[n]||'',cnt=Math.floor(el/75);if(full&&cnt<full.length)tk=fr%2;
+  if(n==='come'){const q=at(far,near,ez(u));gr(...q,{pose:'front',step:u<1?st:0})}
+  else if(n==='t1'||n==='t2')gr(...near,{pose:'front',step:0,talk:tk,blink:bl});
+  else if(n==='go'){const q=at(near,shf,ez(u));gr(...q,{pose:'back',step:st})}
+  else if(n==='take'){gr(...shf,{pose:'back',step:0,reach:1});const q=6+u*4;for(let d=0;d<6;d++){const a=d/6*6.28+now/300;R(x,'#fff',cx+30+Math.cos(a)*q,106+Math.sin(a)*q,2,2)}R(x,c1,cx+26,100,8,11);R(x,'#fff',cx+28,104,4,3)}
+  else if(n==='back'){const q=at(shf,near,ez(u));gr(...q,{pose:'hold',step:u<1?st:0})}
+  else if(n==='desk'){gr(...near,{pose:'hold',step:0,blink:bl});table(ez(u))}
+  else if(n==='put'){gr(...near,{pose:'front',step:0});table(1);book(cx,lr(168,189,ez(u)),0)}
+  else if(n==='t3'){gr(...near,{pose:'front',step:0,talk:tk,blink:bl});table(1);const lf=quiet?0:(now/420|0)%2;book(cx,189,lf*2);for(let d=0;d<5;d++)if((now/260+d*2|0)%5<2){const a=d*1.3-.4;R(x,'#fff',cx+Math.cos(a)*38,192-Math.abs(Math.sin(a))*18,1,3);R(x,'#fff',cx+Math.cos(a)*38-1,193-Math.abs(Math.sin(a))*18,3,1)}}
+  /* 門與進門 */
+  if(n==='door'||n==='open'||n==='enter'){const dl=cx-DW/2,dt=DB-DH,z=n==='enter'?1+ez(u)*ez(u)*3.4:1,th=(n==='door'?0:n==='open'?ez(u):1)*1.42,ox=cx,oy=DB-DH*.5;
+   if(n!=='enter'){R(x,`rgba(255,244,214,${.5*(1-(n==='open'?u:0))+.12})`,dl,dt,DW,DH)}
+   const w=Math.max(4,Math.round(DW*Math.cos(th))),sn=Math.sin(th);
+   const L0=mk(W,H),g=L0.getContext('2d');g.imageSmoothingEnabled=false;
+   for(let a=0;a<w;a++){const f=a/w,h=DH*(1-.16*sn*f);g.drawImage(doorTex,Math.min(DW-1,Math.floor(f*DW)),0,1,DH,dl+a,Math.round(DB-h-(DH-h)*.35),1,Math.round(h))}
+   if(sn>.02){g.globalCompositeOperation='source-atop';g.fillStyle=`rgba(44,30,40,${sn*.38})`;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'}
+   g.drawImage(wall,0,0);x.drawImage(L0,Math.round(ox-ox*z),Math.round(oy-oy*z),Math.round(W*z),Math.round(H*z))}
+  /* 對話框 */
+  if(full){if(talk.hidden)talk.hidden=false;const s=quiet?full:full.slice(0,cnt);if(tx.textContent!==s)tx.textContent=s;talk.querySelector('i').style.visibility=cnt>=full.length&&n!=='t3'?'visible':'hidden';
+   if(n==='t3'){if(quiet||cnt>=full.length)op.hidden=false}else if(el>full.length*75+2400)next()}
+  else{if(!talk.hidden)talk.hidden=true}
+  if(ms&&u>=1)next();
+  raf=requestAnimationFrame(frame)};
+ box.onclick=e=>{const n=SCR[i][0];if(e.target.closest('.skip')||e.target.closest('.op'))return shut();if(e.target.closest('.snd2')){setSnd(!on);e.target.textContent=on?'♪ 音樂開':'♪ 音樂關';return}
+  if(TXT[n]){const el=performance.now()-t0,full=TXT[n].length*75;if(el<full)t0-=full;else if(n==='t3'){const r=box.getBoundingClientRect();if((e.clientY-r.top)/r.height>.7)shut()}else next()}};
+ addEventListener('resize',build);raf=requestAnimationFrame(frame)};
+
+const TH=['慢慢看，不計時','先看整體，再看細節','兩套都有人這樣穿喔','想一下你的第一眼'];
+const page=anim=>{const e=L[G.i],q=byId[e.id],wide=q.wide||/^H[1-4]$/.test(q.id),done=G.ph==='a',kd=G.log[G.i];
+ const shot=s=>`<button class="shot ${done?(s===q.ans?'good':'dim'):G.pick===s?'on':''}" data-s="${s}" ${done?'disabled':''} aria-pressed="${G.pick===s}"><img src="${pic(q,s)}" alt="${q[s]}"><b>${s.toUpperCase()}${done&&G.pick===s?'　你選的':''}</b></button>`;
+ let foot='';
+ if(!done)foot=G.pick?`<div class="sure" id="sure"><p>選 ${G.pick.toUpperCase()}，你有多確定？</p><div><button class="btn pxc" data-c="1">我很確定</button><button class="btn b2 pxc" data-c="0">我用猜的</button></div></div>`:'';
+ else foot=`<div class="why" id="why"><div class="stick">${IC[kd]}<div><h3>${KIND[kd][0]}</h3><small>${KIND[kd][1]}</small></div></div><p>${q.why}</p><button class="btn pxc" id="nx">${G.i<N-1?'翻下一頁':'看我的結果'}</button></div>`;
+ const h=done?{yes:['cheer','這一頁，你看得很清楚！'],hunch:['idea','其實你有感覺，只是還不敢相信它'],unsure:['pat','沒關係，知道自己不確定也很重要'],blind:['pat','平常不會特別注意到，現在你知道了']}[kd]:['think',TH[G.i%TH.length]];
+ app.innerHTML=`<div class="book pxc">${tabs()}<div class="leaf sp ${anim?'in':''}"><div class="l"><div class="said"><small>${e.lead}</small><q>「${e.said}」</q>${e.br?`<p>${e.br}</p>`:""}</div><h2 class="ask">${q.q.split(/(?<=[，：])/).map(x=>`<span class="nb">${x}</span>`).join('')}</h2>${matchMedia('(min-width:820px)').matches?eve(h[0],h[1],done?'':'think'):''}</div><div><div class="pair ${wide?'wide':''}">${shot('a')}${shot('b')}</div>${foot}${matchMedia('(min-width:820px)').matches?'':eve(h[0],h[1],done?'':'think')}</div></div></div>`;
+ app.querySelectorAll('.shot:not([disabled])').forEach(b=>b.onclick=()=>{G.pick=b.dataset.s;sfx([76]);draw();near('sure')});
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=kindOf(G.pick===q.ans,b.dataset.c==='1');G.log[G.i]=k;G.ph='a';sfx(k==='yes'?[72,76,79,84]:k==='hunch'?[72,76,79]:[67,64]);draw();near('why')});
+ const n=document.getElementById('nx');if(n)n.onclick=()=>{flipS();G.pick=null;if(G.i<N-1){G.i++;G.ph='q'}else G.ph='end';draw(1);scrollTo(0,0)}};
+const near=id=>document.getElementById(id)?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+
+/* 結果頁：只分「看出來了／容易忽略」，用客人說過的一句話串到最弱的那一類，再接到預諮詢 */
+const YOU={B:['你知道不同場合需要不同的印象','哪一種印象最像你'],H:['你知道顏色會影響氣色','哪些顏色真的襯你'],S:['你知道腰線和長度會影響比例','你的腰線和長度該落在哪裡'],C:['你知道一套穿搭要有主角和配角','你衣櫃裡的衣服，誰該當主角']};
+const end=anim=>{const big=matchMedia('(min-width:820px)').matches,miss=i=>['unsure','blind'].includes(G.log[i]),bad=L.map((_,i)=>i).filter(miss),good=L.map((_,i)=>i).filter(i=>!miss(i)),cnt={};
+ bad.forEach(i=>{const k=L[i].cat;cnt[k]=(cnt[k]||0)+1});
+ const w=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||(b===P.k)-(a===P.k))[0]||P.k,me=P.name?esc(P.name)+'，':'';
+ const head=bad.length?`${me}<span class="nb">你的盲點</span><span class="nb">在「${CAT[w]}」</span>`:`${me}<span class="nb">看別人，</span><span class="nb">你 ${N} 頁都看出來了</span>`;
+ const all=L.filter(e=>e.cat===w).length,mw=bad.filter(i=>L[i].cat===w);
+ const e0=(mw.length?mw.map(i=>L[i]):L.filter(e=>e.cat===w)).find(e=>e.lead!=='這一頁來自');
+ const q=e0?`<q>${e0.lead.replace('還記得嗎？','')}「${e0.said}」</q>`:'';
+ const mir=bad.length?`這次跟「${CAT[w]}」有關的 ${all} 題裡，有 ${mw.length} 題藏著你容易忽略的地方。<b>這裡，就是最容易讓你覺得怪怪的，卻說不出哪裡怪的地方。</b>`:`看別人，你抓得到哪裡不對。<b>如果看自己還是覺得怪怪的，問題不在眼光，而是還沒有人幫你看過。</b>`;
+ const row=i=>`<li>${IC[G.log[i]]}<div><p class="s">「${L[i].said}」</p><p>${L[i].br||byId[L[i].id].q}</p></div></li>`;
+ const tail=`<div class="end pxc"><h3>${bad.length?'<span class="nb">看別人會忽略的，</span><span class="nb">看自己更難發現</span>':'<span class="nb">看別人很準，</span><span class="nb">那看自己呢？</span>'}</h3><p>${YOU[w][0]}，但${YOU[w][1]}，這 ${N} 頁沒辦法告訴你。沒弄清楚之前，下次買衣服還是會猶豫一樣的事。</p><p>預諮詢是免費的，放心跟 Evelyn 老師聊聊。聊完你會更清楚自己適合什麼分析，也會知道現在需不需要做。</p><a class="btn pxc" href="https://calendly.com/floralway-image/30min" target="_blank" rel="noopener">免費聊聊我的「${CAT[w]}」</a></div><button class="again" id="ag">再翻一次</button>`;
+ app.innerHTML=`<div class="book pxc">${tabs()}<div class="leaf sp fin ${anim?'in':''}"><div class="l"><h2>${head}</h2><div class="mir">${q}<p>${mir}</p></div>
+ <div class="two"><div>${IC.yes}<b>看出來</b><i>${good.length}</i></div><div class="hot">${IC.blind}<b>容易忽略</b><i>${bad.length}</i></div></div>${big?tail:''}</div>
+ <div>${bad.length?`<h3 class="rh">容易忽略的，都跟你說過的話有關</h3><ul class="rec">${bad.map(row).join('')}</ul>`:''}${big?'':tail}${good.length?`<details class="gd" ${big||!bad.length?'open':''}><summary>看出來的 ${good.length} 頁</summary><ul class="rec">${good.map(row).join('')}</ul></details>`:''}</div></div></div>`;
+ document.getElementById('ag').onclick=()=>{G={...G,ph:'cover',i:0,log:[],pick:null};draw();scrollTo(0,0)}};
+
+const draw=anim=>{G.ph==='intro'?intro():G.ph==='cover'?cover():G.ph==='end'?end(anim):page(anim);
+ const d=document.getElementById('demo');d.hidden=!!real||LIVE;if(!real){const w=document.getElementById('who');w.innerHTML=DEMO.map((x,i)=>`<button aria-pressed="${i===G.d}" data-d="${i}">${x.n}・${ST[x.c[0]]}</button>`).join('');w.querySelectorAll('button').forEach(b=>b.onclick=()=>{G={d:+b.dataset.d,ph:'cover',i:0,log:[],pick:null};load();draw();scrollTo(0,0)})}
+ L.slice(G.i,G.i+2).forEach(e=>['a','b'].forEach(s=>{new Image().src=pic(byId[e.id],s)}))};
+document.getElementById('replay').onclick=()=>{G={d:G.d,ph:'intro',i:0,log:[],pick:null};scrollTo(0,0);draw()};
+let wasW=innerWidth>=820;addEventListener('resize',()=>{const w=innerWidth>=820;if(w!==wasW){wasW=w;if(G.ph!=='intro')draw()}});
+const start=d=>{if(LIVE&&!real){document.documentElement.dataset.k='B';return gate()}if(d&&d.ph)G=d;load();draw()};
+window.claude?.hot?.snapshot?.(()=>G);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
