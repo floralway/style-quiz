@@ -42,7 +42,7 @@ svg.p{shape-rendering:crispEdges;display:block}
 .verdict h3.u{color:#8a7a70}
 .blind .unsn{display:block;margin-top:6px;font-size:14px;color:#8a6a5a;line-height:1.6}
 </style>
-<style>.heart.big{animation-duration:2.3s}.fall{position:absolute;top:-14px;z-index:5;pointer-events:none;animation:fall 1.6s linear forwards;opacity:0}@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}90%{opacity:1}100%{transform:translateY(175px) rotate(var(--r));opacity:0}}.flyer{position:absolute;z-index:5;transition:left 1.5s ease-in,top 1.5s ease-in,opacity .4s 1.2s;animation:flap .25s steps(2) infinite}@keyframes flap{50%{transform:translateY(-3px)}}.bunny.fade{opacity:0}.bunny{position:absolute;bottom:24px;z-index:4;transition:opacity .4s;animation:hop .38s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-12px)}}.mail{margin:6px 0 12px;padding:12px;border:3px dashed var(--ink);text-align:left}.mail p{margin:0 0 8px;font-size:15px}.mail small{display:block;font-size:13px;opacity:.75;margin-top:2px}.mrow{display:flex;gap:6px}.mrow[hidden]{display:none}.mrow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:3px solid var(--ink);background:#fff}.msend{border:3px solid var(--ink);background:var(--sun);font:inherit;font-size:15px;padding:0 14px;box-shadow:3px 3px 0 var(--ink)}.mmsg{margin:6px 0 0!important;font-size:14px}.deco{position:absolute;top:0;left:0;z-index:1;pointer-events:none}.ftag{margin:4px 0 0;font:400 14px/1.4 var(--px);color:#c9302c;letter-spacing:.1em}.ftxt{display:inline-block;white-space:nowrap;font:400 18px/1 var(--px);padding:6px 10px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}.ftxt.red{background:#c9302c;color:#ffe08a}.ftxt.pink{background:#fbd6e5;color:#c94f6d}.heart.burst{animation:boom 1.3s ease-out forwards}@keyframes boom{0%{transform:scale(.2);opacity:1}70%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+<style>.heart.big{animation-duration:2.3s}.fall{position:absolute;top:-14px;z-index:5;pointer-events:none;animation:fall 1.6s linear forwards;opacity:0}@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}90%{opacity:1}100%{transform:translateY(175px) rotate(var(--r));opacity:0}}.flyer{position:absolute;z-index:5;transition:left 1.5s ease-in,top 1.5s ease-in,opacity .4s 1.2s;animation:flap .25s steps(2) infinite}@keyframes flap{50%{transform:translateY(-3px)}}.bunny.fade{opacity:0}.bunny{position:absolute;bottom:24px;z-index:4;transition:opacity .4s;animation:hop .38s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-12px)}}.mail{margin:6px 0 12px;padding:12px;border:3px dashed var(--ink);text-align:left}.mail p{margin:0 0 8px;font-size:15px}.mail small{display:block;font-size:13px;opacity:.75;margin-top:2px}.mrow{display:flex;gap:6px}.mrow[hidden]{display:none}.mrow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:3px solid var(--ink);background:#fff}.msend{border:3px solid var(--ink);background:var(--sun);font:inherit;font-size:15px;padding:0 14px;box-shadow:3px 3px 0 var(--ink)}.mmsg{margin:6px 0 0!important;font-size:14px}.gd{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:-4px 0 12px;font-size:15px}.gd small{font-size:12px;opacity:.6}.gbtn{font:inherit;font-size:14px;padding:4px 10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.gbtn.on{background:var(--ink);color:#fff}.deco{position:absolute;top:0;left:0;z-index:1;pointer-events:none}.ftag{margin:4px 0 0;font:400 14px/1.4 var(--px);color:#c9302c;letter-spacing:.1em}.ftxt{display:inline-block;white-space:nowrap;font:400 18px/1 var(--px);padding:6px 10px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}.ftxt.red{background:#c9302c;color:#ffe08a}.ftxt.pink{background:#fbd6e5;color:#c94f6d}.heart.burst{animation:boom 1.3s ease-out forwards}@keyframes boom{0%{transform:scale(.2);opacity:1}70%{opacity:1}100%{transform:scale(1.5);opacity:0}}
 </style></head>
 <body>
 <style>
@@ -701,18 +701,19 @@ const hud=()=>{const it=cur(),gs=['B','H','S','C'][Math.min(3,Math.floor(S.i/2.5
  <div class="lives">${prog()}</div>`};
 const host=t=>`<div class="qhost"><div class="hosts">${SP3.g1}${SP3.b1}</div><p class="q">${t}</p></div>`;
 
-const title=()=>{S={phase:'title',i:0,score:0,picks:[],asked:S.asked,name:S.name||''};stop();mode(true);setTrack('title');cancelAnimationFrame(storyRaf);document.querySelector('.story')?.remove();
+const title=()=>{S={phase:'title',i:0,score:0,picks:[],asked:S.asked,name:S.name||'',gender:S.gender||''};stop();mode(true);setTrack('title');cancelAnimationFrame(storyRaf);document.querySelector('.story')?.remove();
  scr.innerHTML=`<div class="title">
   <h2 id="ttl">你的穿搭眼光<br>是哪一型？</h2>
   <div class="scene" id="scene"><div class="ground"></div></div>
   <p class="sub">${N} 題二選一，找出你的強項和盲點<br>每次抽到的題目都不一樣</p>
   <label class="nm">怎麼稱呼你？<input id="nm" maxlength="10" placeholder="例如：小美" value="${esc(S.name)}" autocomplete="nickname"></label>
+  <div class="gd" role="radiogroup" aria-label="性別（選填）"><span>你是</span>${[["f","女生"],["m","男生"],["x","不透露"]].map(([k,t])=>`<button type="button" class="gbtn${S.gender===k?' on':''}" data-g="${k}" aria-pressed="${S.gender===k}">${t}</button>`).join('')}<small>選填</small></div>
   <button class="go" id="go">♪ 開音樂進門 ▶</button><button class="goq" id="goq">安靜進門</button></div>`;
  requestAnimationFrame(sceneInit)};
 
 const stop=()=>{clearInterval(timer);timer=null};
 const newGame=(qs)=>{const name=S.name||'';
- S={phase:'q',qs:qs||draw(),i:0,score:0,picks:[],asked:1,like:null,mis:0,streak:0,best:0,name,times:[],uns:0,marks:[]};mode(false);setTrack('game');ask()};
+ S={phase:'q',qs:qs||draw(),i:0,score:0,picks:[],asked:1,like:null,mis:0,streak:0,best:0,name,gender:S.gender||'',times:[],uns:0,marks:[]};mode(false);setTrack('game');ask()};
 
 const opts=(it,crop)=>`<div class="opts${it.wide?' wide':''}">${['a','b'].map(k=>`<button class="opt" id="op-${k}" data-k="${k}"><span class="tag">${k.toUpperCase()}</span>${slot(it[k],crop)}<p class="lab" hidden>${it[k].d}</p></button>`).join('')}</div>`;
 const unsureBtn='<button class="unsure" id="unsure">我看不出差別</button>';
@@ -760,7 +761,7 @@ const SRC=(()=>{try{const u=new URLSearchParams(location.search);return u.get('u
 const send=d=>{if(!LOG_URL)return Promise.resolve(false);return fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(()=>true).catch(()=>false)};
 const logGame=R=>{S.sid=S.sid||(Date.now().toString(36)+Math.random().toString(36).slice(2,7));const F=fest(),pc=c=>R.r[c].n?Math.round(R.r[c].ok/R.r[c].n*100):'';
  send({type:'game',sid:S.sid,name:S.name||'',score:R.sc,rank:BANK[R.strong].rank[R.tier],strong:CATN[R.strong],weak:R.sc===N?'':CATN[R.weak],B:pc('B'),H:pc('H'),S:pc('S'),C:pc('C'),unsure:S.uns||0,
-  qs:S.qs.map((id,i)=>id+((S.marks||[])[i]||'')).join(' '),secs:Math.round((S.times||[]).reduce((a,b)=>a+b,0)/1000),fest:F?F.k:'',src:SRC,mobile:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'手機':'電腦'})};
+  qs:S.qs.map((id,i)=>id+((S.marks||[])[i]||'')).join(' '),secs:Math.round((S.times||[]).reduce((a,b)=>a+b,0)/1000),fest:F?F.k:'',src:SRC,mobile:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'手機':'電腦',gender:({f:'女',m:'男',x:'不透露'})[S.gender]||''})};
 const mailSubmit=()=>{const el=document.getElementById('em'),msg=document.getElementById('mmsg'),v=(el.value||'').trim();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){msg.hidden=false;msg.textContent='Email 格式好像不太對，再確認一下？';el.focus();return}
  document.getElementById('msend').disabled=true;send({type:'email',sid:S.sid,name:S.name||'',email:v}).then(()=>{document.querySelector('.mrow').hidden=true;msg.hidden=false;msg.textContent='謝謝你，已經收到了！'})};
@@ -781,6 +782,7 @@ const end=()=>{S.phase='end';const R=result(),{r,strong,weak,tier,sc}=R,nTwo=S.q
   <p class="ig">Instagram　@go_floralway</p></div>`};
 
 scr.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.classList.contains('gbtn')){S.gender=S.gender===t.dataset.g?'':t.dataset.g;document.querySelectorAll('.gbtn').forEach(b=>{const on=b.dataset.g===S.gender;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return}
  if(t.id==='go'||t.id==='goq'){setSound(t.id==='go');openDoor()}
  else if(t.classList.contains('opt')&&S.phase==='like'){S.like=t.dataset.k;say('好，記住了！');ask()}
  else if(t.classList.contains('opt')&&S.phase==='q')answer(t.dataset.k);
