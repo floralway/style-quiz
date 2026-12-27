@@ -344,7 +344,7 @@ const PAT=["...hhhhhh...","..hhhhhhhh..","..hssssssh..",".hhsesseshh.",".hhsbsss
 const L1=["..nnn..nnn..","..nnn..nnn..","..nnn..nnn..","..kkk..kkk.."],L2=["..nnn..nnn..",".nnn....nnn.",".nnn....nnn.",".kkk....kkk."];
 const EI=n=>`<img src="img/eve-${n}.png" alt="" draggable="false">`;
 const FR={a:EI('walk1'),b:EI('walk2'),s:EI('stand'),t:EI('think'),i:EI('idea'),c:EI('cheer'),j:EI('jump'),p:EI('pat')};
-['walk1','walk2','stand','think','idea','cheer','jump','pat','peek'].forEach(n=>{const im=new Image();im.src='img/eve-'+n+'.png'});
+['walk1','walk2','stand','think','idea','cheer','jump','pat','pat-m','peek'].forEach(n=>{const im=new Image();im.src='img/eve-'+n+'.png'});
 const eve=document.getElementById('eve'),spr=document.getElementById('spr'),bub=document.getElementById('bub');
 let ex=40,tx=40,wait=10,frame=0,busy=0,bt=null;
 const say=(t,ms=1400)=>{bub.textContent=t;bub.classList.toggle('l',ex>55);bub.classList.add('on');clearTimeout(bt);bt=setTimeout(()=>bub.classList.remove('on'),ms)};
@@ -356,7 +356,7 @@ const walk=()=>{if(busy){busy--;return}
  else{ex+=Math.sign(tx-ex)*1.4;eve.style.left=ex+'%';spr.className='spr'+(tx<ex?' flip':'');spr.innerHTML=(frame++%2)?FR.a:FR.b}};
 spr.innerHTML=FR.s;setInterval(walk,140);
 const react=ok=>{if(ok){busy=10;tx=ex;spr.className='spr';spr.innerHTML=FR.c;eve.classList.remove('jump');void eve.offsetWidth;eve.classList.add('jump');say(['好棒！','答對了！','眼光不錯喔！'][Math.random()*3|0])}
- else{busy=14;tx=ex;spr.className='spr';spr.innerHTML=FR.p;say('拍拍～沒關係',1800)}};
+ else{busy=14;tx=ex;spr.className='spr';spr.innerHTML=S.gender==='m'?EI('pat-m'):FR.p;say('拍拍～沒關係',1800)}};
 
 
 /* 稱號徽章（像素圖） */
