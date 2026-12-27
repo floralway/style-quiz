@@ -383,7 +383,7 @@ C:[
  {q:'Both are winter layers. Which one looks sleeker?',a:'Chunky cable knit + long cardigan',b:'Fine knit + wool coat',why:'Bulky on bulky puffs you up. Thin underneath, thick on top: just as warm, much sleeker.'},
  {q:'Turtleneck plus necklace. Which one makes the neck look longer?',a:'Short chain sitting at the collar',b:'Long pendant on the chest',why:'A short chain on a turtleneck shortens the neck. A long pendant draws a vertical line and lengthens it.'},
  {q:'Which top makes the shoulders look narrower?',a:'Thin straps, lots of shoulder',b:'Wide straps',why:'Thin straps make the shoulders look broader and the arms heavier. Go a little wider and your shoulders look narrower.'},
- {q:'Your office dress code is business casual. Which one gets it right?',a:'Blazer + knit or shirt + tailored trousers + loafers',b:'Blazer + ruffled blouse or polo + jeans + sneakers',why:'Business casual starts from business attire and dials down the formality. Smart casual starts from casual wear and dials up the polish.'}]};
+ {q:'Your office dress code is business casual. Which one gets it right?',a:'Blazer + knit or shirt + tailored trousers + loafers',b:'Blazer + ruffled blouse or polo + jeans + sneakers',why:'Business casual is office wear, relaxed a little; smart casual is casual wear, polished up. For a business casual dress code, tailored trousers are a safer bet than jeans.'}]};
 const loc=it=>{if(!it||LANG!=='en')return it;const m=/^N([BHSC])(\d+)$/.exec(it.id||'');const e=m&&QEN[m[1]][+m[2]-1];if(!e)return it;
  return {...it,q:e.q,like:e.like||it.like,gs:e.gs||it.gs,why:e.why,a:{...it.a,d:e.a},b:{...it.b,d:e.b}}};
 const say=(t,ms=1400)=>{bub.textContent=sayT(t);bub.classList.toggle('l',ex>55);bub.classList.add('on');clearTimeout(bt);bt=setTimeout(()=>bub.classList.remove('on'),ms)};
@@ -491,7 +491,7 @@ C:[{q:'哪一套的重點比較清楚？',a:{d:'只有紅色包包一個亮點',
  {q:'兩套都是冬天的疊穿，哪一套穿得比較俐落？',a:{d:'粗麻花毛衣＋針織長開衫',img:'img/P-C4a.jpg'},b:{d:'薄針織＋毛呢大衣',img:'img/P-C4b.jpg'},ans:'b',d:'h',why:'裡外都厚，人會膨起來；裡薄外厚，一樣保暖又俐落。'},
  {q:'兩套都是高領配項鍊，哪一套脖子看起來比較修長？',a:{d:'短鍊卡在領口',img:'img/P-C5a.jpg'},b:{d:'長鍊垂在胸前',img:'img/P-C5b.jpg'},ans:'b',d:'m',why:'短鍊卡在高領上，脖子更短；長鍊拉出一條直線，脖子就變長。'},
  {q:'哪一件背心穿起來比較不顯壯？',a:{d:'細肩帶、肩膀露很多',img:'img/P-C6a.jpg'},b:{d:'寬肩帶',img:'img/P-C6b.jpg'},ans:'b',d:'m',why:'肩帶太細，肩膀顯寬、手臂顯粗；肩帶寬一點，肩膀就窄了。'},
- {q:'公司規定穿 business casual，哪一套比較適合？',a:{d:'西裝外套＋針織／襯衫＋西裝褲＋樂福鞋',img:'img/P-C7a.jpg'},b:{d:'西裝外套＋荷葉襯衫／polo＋牛仔褲＋球鞋',img:'img/P-C7b.jpg'},ans:'a',d:'h',why:'Business Casual 是以商務場合為基礎，適度降低正式感；Smart Casual 則是以休閒穿搭為基礎，提升整體的俐落感與精緻度。'},
+ {q:'公司規定穿 business casual，哪一套比較適合？',a:{d:'西裝外套＋針織／襯衫＋西裝褲＋樂福鞋',img:'img/P-C7a.jpg'},b:{d:'西裝外套＋荷葉襯衫／polo＋牛仔褲＋球鞋',img:'img/P-C7b.jpg'},ans:'a',d:'h',why:'Business Casual 是把上班服穿得輕鬆一點，Smart Casual 是把休閒服穿得精緻一點；公司要求 business casual，西裝褲會比牛仔褲穩。'},
 ]};
 const POOL=[];Object.entries(BANK).forEach(([k,st])=>{const nq=(NEWQ[k]||[]).filter(q=>q.a&&q.b&&q.a.img&&q.b.img);(NEWQ[k]||[]).forEach((q,i)=>{if(q.a&&q.b&&q.a.img&&q.b.img)POOL.push({...q,id:'N'+k+(i+1),cat:k,two:!!q.two,wide:!!q.wide,crop:false})});if(nq.length<5)st.qs.forEach((q,i)=>POOL.push({...q,id:k+(i+1),cat:k,two:q.two!=null?!!q.two:!!st.two,wide:!!st.wide,like:q.like||st.like,gap:st.gap,crop:!!q.crop,d:DIFF[k+(i+1)]||'m'}))});
 const PM=Object.fromEntries(POOL.map(p=>[p.id,p]));
