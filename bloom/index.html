@@ -445,7 +445,7 @@ const page=anim=>{const e=L[G.i],q=byId[e.id],wide=q.wide||/^H[1-4]$/.test(q.id)
 const near=id=>document.getElementById(id)?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 
 /* 結果頁：只分「看出來了／容易忽略」，用客人說過的一句話串到最弱的那一類，再接到預諮詢 */
-const YOU={B:['我們都知道不同場合需要不同的印象','哪一種印象最像你？哪一種適合你的場合？','除了看看衣服好不好看，也試著想想它給人的印象，像不像你吧！'],H:['我們都知道顏色會影響氣色','哪些顏色真的襯你？哪些適合少量點綴？','除了看看衣服好不好看，也試著觀察靠近臉的顏色，有沒有讓你更有精神吧！'],S:['我們都知道腰線和長度會影響比例','你的腰線該落在哪裡？衣服長度停在哪裡最剛好？','除了看看衣服好不好看，也試著觀察腰線和衣服的長度，停在身上的哪個位置吧！'],C:['我們都知道一套穿搭要有主角和配角','你衣櫃裡的衣服，哪些適合當主角？哪些適合當配角？','除了看看每件衣服好不好看，也試著觀察它們搭在一起的樣子吧！']};
+const YOU={B:['我們都知道不同場合需要不同的印象','哪一種印象最像你？哪一種適合你的場合？','除了看看衣服好不好看，也試著想想它給人的印象，像不像你喔！'],H:['我們都知道顏色會影響氣色','哪些顏色真的襯你？哪些適合少量點綴？','除了看看衣服好不好看，也試著觀察靠近臉的顏色，有沒有讓你更有精神喔！'],S:['我們都知道腰線和長度會影響比例','你的腰線該落在哪裡？衣服長度停在哪裡最剛好？','除了看看衣服好不好看，也試著觀察腰線和衣服的長度，停在身上的哪個位置喔！'],C:['我們都知道一套穿搭要有主角和配角','你衣櫃裡的衣服，哪些適合當主角？哪些適合當配角？','除了看看每件衣服好不好看，也試著觀察它們搭在一起的樣子喔！']};
 const end=anim=>{const big=matchMedia('(min-width:820px)').matches,miss=i=>['unsure','blind'].includes(G.log[i]),bad=L.map((_,i)=>i).filter(miss),good=L.map((_,i)=>i).filter(i=>!miss(i)),cnt={};
  bad.forEach(i=>{const k=L[i].cat;cnt[k]=(cnt[k]||0)+1});
  const w=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||(b===P.k)-(a===P.k))[0]||P.k,me=P.name?esc(P.name)+'，':'';
