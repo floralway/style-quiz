@@ -18,6 +18,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--s);color:var(--ink);font:16px/1.7 var(--tx);overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--d);outline-offset:3px}
+.end p{text-wrap:pretty}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--px);font-weight:400}
 .nb{display:inline-block}
 @keyframes bob{50%{transform:translateY(-4px)}}
@@ -444,7 +445,7 @@ const page=anim=>{const e=L[G.i],q=byId[e.id],wide=q.wide||/^H[1-4]$/.test(q.id)
 const near=id=>document.getElementById(id)?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 
 /* 結果頁：只分「看出來了／容易忽略」，用客人說過的一句話串到最弱的那一類，再接到預諮詢 */
-const YOU={B:['你知道不同場合需要不同的印象','哪一種印象最像你'],H:['你知道顏色會影響氣色','哪些顏色真的襯你'],S:['你知道腰線和長度會影響比例','你的腰線和長度該落在哪裡'],C:['你知道一套穿搭要有主角和配角','你衣櫃裡的衣服，誰該當主角']};
+const YOU={B:['我們都知道不同場合需要不同的印象','哪一種印象最像你'],H:['我們都知道顏色會影響氣色','哪些顏色真的襯你'],S:['我們都知道腰線和長度會影響比例','你的腰線和長度該落在哪裡'],C:['我們都知道一套穿搭要有主角和配角','你衣櫃裡的衣服，哪些可以當主角']};
 const end=anim=>{const big=matchMedia('(min-width:820px)').matches,miss=i=>['unsure','blind'].includes(G.log[i]),bad=L.map((_,i)=>i).filter(miss),good=L.map((_,i)=>i).filter(i=>!miss(i)),cnt={};
  bad.forEach(i=>{const k=L[i].cat;cnt[k]=(cnt[k]||0)+1});
  const w=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||(b===P.k)-(a===P.k))[0]||P.k,me=P.name?esc(P.name)+'，':'';
@@ -454,7 +455,7 @@ const end=anim=>{const big=matchMedia('(min-width:820px)').matches,miss=i=>['uns
  const q=e0?`<q>${e0.lead.replace('還記得嗎？','')}「${e0.said}」</q>`:'';
  const mir=bad.length?`這次跟「${CAT[w]}」有關的 ${all} 題裡，有 ${mw.length} 題藏著你容易忽略的地方。<b>這裡，就是最容易讓你覺得怪怪的，卻說不出哪裡怪的地方。</b>`:`看別人，你抓得到哪裡不對。<b>如果看自己還是覺得怪怪的，問題不在眼光，而是還沒有人幫你看過。</b>`;
  const row=i=>`<li>${IC[G.log[i]]}<div><p class="s">「${L[i].said}」</p><p>${L[i].br||byId[L[i].id].q}</p></div></li>`;
- const tail=`<div class="end pxc"><h3>${bad.length?'<span class="nb">看別人會忽略的，</span><span class="nb">看自己更難發現</span>':'<span class="nb">看別人很準，</span><span class="nb">那看自己呢？</span>'}</h3><p>${YOU[w][0]}，但${YOU[w][1]}，這 ${N} 頁沒辦法告訴你。沒弄清楚之前，下次買衣服還是會猶豫一樣的事。</p><p>預諮詢是免費的，放心跟 Evelyn 老師聊聊。聊完你會更清楚自己適合什麼分析，也會知道現在需不需要做。</p><a class="btn pxc" href="https://calendly.com/floralway-image/30min" target="_blank" rel="noopener">免費聊聊我的「${CAT[w]}」</a></div><button class="again" id="ag">再翻一次</button>`;
+ const tail=`<div class="end pxc"><h3><span class="nb">當局者迷，</span><span class="nb">旁觀者清</span></h3><p>${YOU[w][0]}，但${YOU[w][1]}<br>這 ${N} 頁沒辦法告訴你。沒弄清楚之前，下次買衣服還是會猶豫一樣的事。</p><p>預諮詢是免費的，放心跟 Evelyn 老師聊聊。聊完你會更清楚自己適合什麼分析，也會知道現在需不需要做。</p><a class="btn pxc" href="https://calendly.com/floralway-image/30min" target="_blank" rel="noopener">免費聊聊我的「${CAT[w]}」</a></div><button class="again" id="ag">再翻一次</button>`;
  app.innerHTML=`<div class="book pxc">${tabs()}<div class="leaf sp fin ${anim?'in':''}"><div class="l"><h2>${head}</h2><div class="mir">${q}<p>${mir}</p></div>
  <div class="two"><div>${IC.yes}<b>看出來</b><i>${good.length}</i></div><div class="hot">${IC.blind}<b>容易忽略</b><i>${bad.length}</i></div></div>${big?tail:''}</div>
  <div>${bad.length?`<h3 class="rh">容易忽略的，都跟你說過的話有關</h3><ul class="rec">${bad.map(row).join('')}</ul>`:''}${big?'':tail}${good.length?`<details class="gd" ${big||!bad.length?'open':''}><summary>看出來的 ${good.length} 頁</summary><ul class="rec">${good.map(row).join('')}</ul></details>`:''}</div></div></div>`;
