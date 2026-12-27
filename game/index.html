@@ -776,7 +776,7 @@ const end=()=>{S.phase='end';const R=result(),{r,strong,weak,tier,sc}=R,nTwo=S.q
   <div class="score">${sc} / ${N}</div>
   <div class="tiles">${['B','H','S','C'].map(c=>{const pc=Math.round(r[c].ok/r[c].n*100);return `<div class="tile${c===strong?' best':''}${c===weak&&sc<N?' weak':''}">${px(ICON[c],3)}<b>${pc}%</b><span>${CATN[c]}</span></div>`}).join('')}</div>
   <div class="blind">${blind}</div>
-  <a class="cta" href="https://floralway.github.io/style-quiz/">免費測驗：你現在在哪個花期？ ▶<small>${sc===N?'找出你的穿搭起點，拿到專屬建議':CTAS[weak]}</small></a>
+  <a class="cta" href="https://floralway.github.io/style-quiz/">免費測驗：你的穿搭，該先從哪裡開始？ ▶<small>${sc===N?'找出你的穿搭起點，拿到專屬建議':CTAS[weak]}</small></a>
   <div class="mail"><p>想多學一點穿搭小知識？<small>留下 Email，收到《花路通信》，隨時可以取消。</small></p><div class="mrow"><input type="email" id="em" placeholder="you@example.com" autocomplete="email" inputmode="email"><button class="msend" id="msend">訂閱</button></div><p class="mmsg" id="mmsg" hidden></p></div>
   <button class="ghost" id="again">再玩一次</button><button class="ghost" id="share">截圖分享</button>
   <p class="ig">Instagram　@go_floralway</p></div>`};
