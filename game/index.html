@@ -401,7 +401,7 @@ const shareCard=async()=>{try{await document.fonts.ready}catch(e){}
  c.fillStyle='#ee7948';c.fillRect(48,H-210,W-96,162);c.fillStyle='#fff';c.font=F(42);c.fillText('你的穿搭眼光是哪一型？一起來測',W/2,H-140);c.font=F(40,1);c.fillText('IG @go_floralway',W/2,H-78);c.strokeStyle='#3a302c';c.lineWidth=10;c.strokeRect(48,48,W-96,H-96);
  shimg.src=cv.toDataURL('image/png');shov.hidden=false;
  cv.toBlob(b=>{shBlob=b;try{shgo.hidden=!(navigator.canShare&&navigator.canShare({files:[new File([b],'floralway.png',{type:'image/png'})]}))}catch(e){shgo.hidden=true}},'image/png')};
-shgo.addEventListener('click',async()=>{try{await navigator.share({files:[new File([shBlob],'floralway-challenge.png',{type:'image/png'})],text:'我在質穎穿搭圖鑑裡的結果 @go_floralway'})}catch(e){}});
+shgo.addEventListener('click',async()=>{try{await navigator.share({files:[new File([shBlob],'floralway-challenge.png',{type:'image/png'})],text:`我的穿搭眼光是「${S.rank||''}」！你是哪一型？也來測測看：https://floralway.github.io/style-quiz/game/?src=sr`})}catch(e){}});
 document.getElementById('sh-x').addEventListener('click',()=>{shov.hidden=true});
 const COMMENT=[
  [8,'你的眼光很準。但看別人準，不代表看自己也準，這是多數人卡住的地方。'],
@@ -764,7 +764,7 @@ const logGame=R=>{S.sid=S.sid||(Date.now().toString(36)+Math.random().toString(3
 const mailSubmit=()=>{const el=document.getElementById('em'),msg=document.getElementById('mmsg'),v=(el.value||'').trim();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){msg.hidden=false;msg.textContent='Email 格式好像不太對，再確認一下？';el.focus();return}
  document.getElementById('msend').disabled=true;send({type:'email',sid:S.sid,name:S.name||'',email:v}).then(()=>{document.querySelector('.mrow').hidden=true;msg.hidden=false;msg.textContent='謝謝你，已經收到了！'})};
-const end=()=>{S.phase='end';const R=result(),{r,strong,weak,tier,sc}=R,nTwo=S.qs.filter(id=>PM[id].two).length;
+const end=()=>{S.phase='end';const R=result(),{r,strong,weak,tier,sc}=R,nTwo=S.qs.filter(id=>PM[id].two).length;S.rank=BANK[strong].rank[tier];
  try{logGame(R)}catch(e){}
  setTimeout(()=>say(sc>=8?'太厲害了！':sc>=5?'很不錯喔！':'我們一起練習～',2200),400);
  const blind=sc===N?`${N} 題全對！「<b>${CATN[strong]}</b>」是你的強項，也是你判斷最快的。`:`<span class="seg">你的強項是「<b>${CATN[strong]}</b>」，</span><span class="seg">最容易看走眼的是「<b>${CATN[weak]}</b>」。</span>`+(S.uns?`<br><small class="unsn">有 ${S.uns} 題你看不出差別。看不出來很正常，這正是需要專業眼光的地方。</small>`:'');
