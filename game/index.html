@@ -751,7 +751,7 @@ const result=()=>{const r=stats(),ks=Object.keys(r).filter(k=>r[k].n),q=k=>r[k].
 
 const fmtT=t=>t.split('<br>').map(l=>'<span class="ln">'+l.split(/(?<=[，？])/).map(x=>`<span class="seg">${x}</span>`).join('')+'</span>').join('');
 const HOOK={B:'喜歡的風格，卻穿不出感覺？',H:'喜歡的顏色，卻不一定襯你？',S:'衣服沒問題，比例卻總差一點？',C:'單品都喜歡，搭在一起卻怪怪的？'};
-const CTAS={B:'找出你的風格方向，從哪裡開始',H:'找出真正襯你的顏色方向',S:'找出最適合你身形的比例',C:'找出讓單品搭得起來的方法'};
+const CTAS={B:'看看從哪裡開始，慢慢找到屬於你的風格方向',H:'看看什麼方式，能幫你找到真正襯你的顏色',S:'看看什麼方式，能幫你找到最適合自己的身形比例',C:'看看什麼方式，能幫你把喜歡的單品搭在一起'};
 const DEFTURN='看別人容易，看自己卻卡關？<br>很正常，因為每個人看自己時都有盲點。';
 const cmt=sc=>COMMENT.find(c=>sc>=c[0])[1];
 
@@ -776,7 +776,7 @@ const end=()=>{S.phase='end';const R=result(),{r,strong,weak,tier,sc}=R,nTwo=S.q
   <div class="score">${sc} / ${N}</div>
   <div class="tiles">${['B','H','S','C'].map(c=>{const pc=Math.round(r[c].ok/r[c].n*100);return `<div class="tile${c===strong?' best':''}${c===weak&&sc<N?' weak':''}">${px(ICON[c],3)}<b>${pc}%</b><span>${CATN[c]}</span></div>`}).join('')}</div>
   <div class="blind">${blind}</div>
-  <a class="cta" href="https://floralway.github.io/style-quiz/">免費測驗：你的穿搭，該先從哪裡開始？ ▶<small>${sc===N?'找出你的穿搭起點，拿到專屬建議':CTAS[weak]}</small></a>
+  <a class="cta" href="https://floralway.github.io/style-quiz/">免費測驗：你的穿搭，該先從哪裡開始？ ▶<small>${sc===N?'看看你的穿搭下一步，可以往哪裡走':CTAS[weak]}</small></a>
   <div class="mail"><p>想多學一點穿搭小知識？<small>留下 Email，收到《花路通信》，隨時可以取消。</small></p><div class="mrow"><input type="email" id="em" placeholder="you@example.com" autocomplete="email" inputmode="email"><button class="msend" id="msend">訂閱</button></div><p class="mmsg" id="mmsg" hidden></p></div>
   <button class="ghost" id="again">再玩一次</button><button class="ghost" id="share">截圖分享</button>
   <p class="ig">Instagram　@go_floralway</p></div>`};
