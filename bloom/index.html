@@ -222,12 +222,22 @@ const ORD=['s1','s3','s4','s2','s5','s6','s7'],N=7;
 const DEMO=[{n:'小安',c:'S03132000'},{n:'Mia',c:'H12011100'},{n:'阿哲',c:'B30323133'},{n:'Joanne',c:'C21200211'}];
 const parse=(code,name)=>{const m=/^([BHSC])([0-4x]{8})$/.exec(code||'');if(!m)return null;
  const v=[...m[2]].map(x=>x==='x'?-1:+x);return{k:m[1],a:Object.fromEntries(ORD.map((id,i)=>[id,v[i]])),q9:v[7],name:(name||'').slice(0,16)}};
-const fromURL=()=>{const m=/^#k-(\w{9})(?:-(.*))?$/.exec(location.hash);if(!m)return null;let n='';try{n=decodeURIComponent(m[2]||'')}catch(e){}return parse(m[1],n)};
+/* 上一版測驗（#o-）：每個舊選項對到新版的第幾個選項，頁面引用客人當時選的舊句子 */
+const OV={
+ s1:[[0,'肩膀、腰、腿的比例怪怪的，看起來比實際胖或矮。'],[1,'顏色一上身，氣色就變差、看起來很累。'],[1,'臉色看起來暗沉、很累，像沒睡飽。'],[2,'單看每件都不錯，搭在一起就是不對。'],[3,'衣服本身好看，但穿在我身上就是不像我。']],
+ s3:[[0,'跟著流行或網紅買，穿上身卻不像自己。'],[1,'買回家才發現，不知道怎麼跟其他衣服搭。'],[2,'只敢買黑、白、灰、深藍這些安全色。'],[3,'版型很難選：寬鬆的顯胖，合身的又太緊繃。'],[3,'同樣的尺碼，有時候好看，有時候很奇怪。']],
+ s4:[[0,'肩線、腰身總是不太合，看起來不夠挺。'],null,[2,'就那一兩套，換來換去還是差不多。'],[3,'太像業務員或太老氣，不像我。']],
+ s2:[[0,'很整齊、不會出錯，但好像有點普通。'],null,[2,'你看起來好兇、好孩子氣，或不太好親近。'],[3,'這件好像有點撐不起來，或有點顯壯。']],
+ s5:[[0,'衣服不少，常穿的卻只有那幾件。'],[1,'衣服的風格很雜，看不出自己到底喜歡什麼。'],[2,'很多衣服其實不合身，買了卻很少穿。']],
+ s6:[],
+ s7:[null,[1,'把現有的衣服和學過的建議，真的用進生活。'],[2,'讓衣服穿起來更挺、比例更好看。'],[3,'穿出像自己、也是我想給人的印象。']]};
+const fromOld=P=>{if(P){P.s={};ORD.forEach(id=>{const o=OV[id][P.a[id]];P.a[id]=o?o[0]:-1;if(o)P.s[id]=o[1]})}return P};
+const fromURL=()=>{const m=/^#([ko])-(\w{9})(?:-(.*))?$/.exec(location.hash);if(!m)return null;let n='';try{n=decodeURIComponent(m[3]||'')}catch(e){}const P=parse(m[2],n);return m[1]==='o'?fromOld(P):P};
 const byId=Object.fromEntries(BANK.map(q=>[q.id,q]));
 const pic=(q,s)=>{const [n,x]=(q.im||q.id).split('|');return`img/${n}${s}${x||''}.jpg`};
 const plan=P=>{const used=new Set(),out=[];
  const take=(k,pref)=>{const ok=pref.filter(i=>!used.has(i)),id=ok[0]||BANK.map(q=>q.id).find(i=>!used.has(i)&&i[0]===k);used.add(id);return id};
- ORD.forEach(id=>{const o=SV[id][P.a[id]];if(o)out.push({id:take(o[0],o[2].split(' ')),cat:o[0],lead:LEAD[id]||'還記得嗎？你在測驗裡選了',said:o[1],br:o[3]})});
+ ORD.forEach(id=>{const o=SV[id][P.a[id]];if(o)out.push({id:take(o[0],o[2].split(' ')),cat:o[0],lead:LEAD[id]||'還記得嗎？你在測驗裡選了',said:(P.s&&P.s[id])||o[1],br:o[3]})});
  while(out.length<N)out.push({id:take(P.k,[]),cat:P.k,lead:'這一頁來自',said:ST[P.k]+'的人最常卡住的地方',br:''});
  return out};
 
@@ -271,7 +281,7 @@ let G={d:0,ph:'intro',i:0,log:[],pick:null},P,L;
 const real=fromURL();desk();
 /* 正式網址沒有帶代碼時，不顯示試玩客人，改請對方先做測驗 */
 const LIVE=/github\.io$/.test(location.hostname)&&location.hash!=='#demo';
-addEventListener('hashchange',()=>{if(/^#(k-|demo)/.test(location.hash))location.reload()});
+addEventListener('hashchange',()=>{if(/^#([ko]-|demo)/.test(location.hash))location.reload()});
 const gate=()=>{app.innerHTML=`<div class="cover pxc"><h1 id="ti">你的穿搭花期</h1><p class="sub">找出你的穿搭盲點</p><div class="plate pxc"><img src="img/type-B.png" alt=""></div><p class="in pxc">這本花期是依照每個人的測驗答案準備的。先花 3 分鐘完成穿搭測驗，就會有一本屬於你的。</p><a class="btn pxc" href="https://floralway.github.io/style-quiz/">先做穿搭測驗</a></div>`};
 const load=()=>{P=real||parse(DEMO[G.d].c,DEMO[G.d].n);L=plan(P);document.documentElement.dataset.k=P.k};
 const tabs=()=>`<div class="tabs" aria-label="第 ${Math.min(G.i+1,N)} 頁，共 ${N} 頁">${L.map((_,i)=>`<i class="${G.ph!=='end'&&i===G.i?'now':G.log[i]?'done':''}">${G.log[i]?IC[G.log[i]]:i+1}</i>`).join('')}</div>`;
