@@ -445,7 +445,7 @@ const page=anim=>{const e=L[G.i],q=byId[e.id],wide=q.wide||/^H[1-4]$/.test(q.id)
 const near=id=>document.getElementById(id)?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 
 /* 結果頁：只分「看出來了／容易忽略」，用客人說過的一句話串到最弱的那一類，再接到預諮詢 */
-const YOU={B:['我們都知道不同場合需要不同的印象','哪一種印象最像你'],H:['我們都知道顏色會影響氣色','哪些顏色真的襯你'],S:['我們都知道腰線和長度會影響比例','你的腰線和長度該落在哪裡'],C:['我們都知道一套穿搭要有主角和配角','你衣櫃裡的衣服，哪些可以當主角']};
+const YOU={B:['我們都知道不同場合需要不同的印象','哪一種印象最像你？哪一種適合你的場合？','除了看看衣服好不好看，也試著想想它給人的印象，像不像你吧！'],H:['我們都知道顏色會影響氣色','哪些顏色真的襯你？哪些適合少量點綴？','除了看看衣服好不好看，也試著觀察靠近臉的顏色，有沒有讓你更有精神吧！'],S:['我們都知道腰線和長度會影響比例','你的腰線該落在哪裡？衣服長度停在哪裡最剛好？','除了看看衣服好不好看，也試著觀察腰線和衣服的長度，停在身上的哪個位置吧！'],C:['我們都知道一套穿搭要有主角和配角','你衣櫃裡的衣服，哪些適合當主角？哪些適合當配角？','除了看看每件衣服好不好看，也試著觀察它們搭在一起的樣子吧！']};
 const end=anim=>{const big=matchMedia('(min-width:820px)').matches,miss=i=>['unsure','blind'].includes(G.log[i]),bad=L.map((_,i)=>i).filter(miss),good=L.map((_,i)=>i).filter(i=>!miss(i)),cnt={};
  bad.forEach(i=>{const k=L[i].cat;cnt[k]=(cnt[k]||0)+1});
  const w=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||(b===P.k)-(a===P.k))[0]||P.k,me=P.name?esc(P.name)+'，':'';
@@ -453,9 +453,9 @@ const end=anim=>{const big=matchMedia('(min-width:820px)').matches,miss=i=>['uns
  const all=L.filter(e=>e.cat===w).length,mw=bad.filter(i=>L[i].cat===w);
  const e0=(mw.length?mw.map(i=>L[i]):L.filter(e=>e.cat===w)).find(e=>e.lead!=='這一頁來自');
  const q=e0?`<q>${e0.lead.replace('還記得嗎？','')}「${e0.said}」</q>`:'';
- const mir=bad.length?`${good.length?`這 ${N} 頁裡，有 ${good.length} 頁你都看出來了。`:""}跟「${CAT[w]}」有關的細節，平常比較不會特別注意到。<b>這裡很有可能就是讓你覺得怪怪的，卻說不出哪裡怪的地方。</b>現在知道了，下次照鏡子就多一個可以看的地方。`:`看別人，你抓得到哪裡不對。<b>如果看自己還是覺得怪怪的，很有可能只是還沒有人幫你看過。</b>`;
+ const mir=bad.length?`${good.length?`這 ${N} 頁裡，有 ${good.length} 頁的穿搭差異你都看出來了，只是在`:'在'}「${CAT[w]}」這個部分，${good.length?'還':''}有一些你平常可能沒注意到的小細節。<b>這或許就是為什麼你有時覺得穿搭怪怪的，卻又說不出哪裡怪。</b>下次照鏡子時，${YOU[w][2]}`:`看別人，你抓得到哪裡不對。<b>如果看自己還是覺得怪怪的，很有可能只是還沒有人幫你看過。</b>`;
  const row=i=>`<li>${IC[G.log[i]]}<div><p class="s">「${L[i].said}」</p><p>${L[i].br||byId[L[i].id].q}</p></div></li>`;
- const tail=`<div class="end pxc"><h3><span class="nb">看別人容易，</span><span class="nb">看自己比較難</span></h3><p>${YOU[w][0]}，但${YOU[w][1]}？</p><p>這 ${N} 頁沒辦法好好地幫助你。<br>在沒弄清楚之前，下次買衣服，還是會卡在一樣的地方。</p><p>歡迎你先跟 Evelyn 老師聊聊。<br>聊完你會更清楚自己適合什麼分析，也會知道你到底需不需要做服務，說不定老師給你一個 tips，你的問題就迎刃而解囉！</p><a class="btn pxc" href="https://calendly.com/floralway-image/30min" target="_blank" rel="noopener">免費聊聊我的「${CAT[w]}」</a></div><button class="again" id="ag">再翻一次</button>`;
+ const tail=`<div class="end pxc"><h3><span class="nb">看別人容易，</span><span class="nb">看自己比較難</span></h3><p>${YOU[w][0]}，但${YOU[w][1]}</p><p>${bad.length?`這 ${N} 頁能幫你發現盲點`:`這 ${N} 頁你都看出來了`}，但要怎麼運用在自己的穿搭上，才是真正的挑戰。</p><p>如果你不知道該從哪裡著手，歡迎先跟 Evelyn 老師聊聊！<br>聊完，你會更清楚自己的穿搭困擾適合透過什麼方式改善，以及自己是否真的需要專業服務。</p><p>說不定老師分享的一個小技巧，就能解開你困擾已久的問題喔！</p><a class="btn pxc" href="https://calendly.com/floralway-image/30min" target="_blank" rel="noopener">免費聊聊我的「${CAT[w]}」</a></div><button class="again" id="ag">再翻一次</button>`;
  app.innerHTML=`<div class="book pxc">${tabs()}<div class="leaf sp fin ${anim?'in':''}"><div class="l"><h2>${head}</h2><div class="mir">${q}<p>${mir}</p></div>
  <div class="two"><div>${IC.yes}<b>看出來</b><i>${good.length}</i></div><div class="hot">${IC.blind}<b>容易忽略</b><i>${bad.length}</i></div></div>${big?tail:''}</div>
  <div>${bad.length?`<h3 class="rh">容易忽略的，都跟你說過的話有關</h3><ul class="rec">${bad.map(row).join('')}</ul>`:''}${big?'':tail}${good.length?`<details class="gd" ${big||!bad.length?'open':''}><summary>看出來的 ${good.length} 頁</summary><ul class="rec">${good.map(row).join('')}</ul></details>`:''}</div></div></div>`;
