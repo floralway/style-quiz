@@ -42,7 +42,7 @@ svg.p{shape-rendering:crispEdges;display:block}
 .verdict h3.u{color:#8a7a70}
 .blind .unsn{display:block;margin-top:6px;font-size:14px;color:#8a6a5a;line-height:1.6}
 </style>
-<style>.heart.big{animation-duration:2.3s}.fall{position:absolute;top:-14px;z-index:5;pointer-events:none;animation:fall 1.6s linear forwards;opacity:0}@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}90%{opacity:1}100%{transform:translateY(175px) rotate(var(--r));opacity:0}}.flyer{position:absolute;z-index:5;transition:left 1.5s ease-in,top 1.5s ease-in,opacity .4s 1.2s;animation:flap .25s steps(2) infinite}@keyframes flap{50%{transform:translateY(-3px)}}.bunny.fade{opacity:0}.bunny{position:absolute;bottom:24px;z-index:4;transition:opacity .4s;animation:hop .38s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-12px)}}.mail{margin:6px 0 12px;padding:12px;border:3px dashed var(--ink);text-align:left}.mail p{margin:0 0 8px;font-size:15px}.mail small{display:block;font-size:13px;opacity:.75;margin-top:2px}.mrow{display:flex;gap:6px}.mrow[hidden]{display:none}.mrow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:3px solid var(--ink);background:#fff}.msend{border:3px solid var(--ink);background:var(--sun);font:inherit;font-size:15px;padding:0 14px;box-shadow:3px 3px 0 var(--ink)}.mmsg{margin:6px 0 0!important;font-size:14px}.gd{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:-4px 0 12px;font-size:15px}.gd small{font-size:12px;opacity:.6}.gbtn{font:inherit;font-size:14px;padding:4px 10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.gbtn.on{background:var(--ink);color:#fff}.deco{position:absolute;top:0;left:0;z-index:1;pointer-events:none}.ftag{margin:4px 0 0;font:400 14px/1.4 var(--px);color:#c9302c;letter-spacing:.1em}.ftxt{display:inline-block;white-space:nowrap;font:400 18px/1 var(--px);padding:6px 10px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}.ftxt.red{background:#c9302c;color:#ffe08a}.ftxt.pink{background:#fbd6e5;color:#c94f6d}.heart.burst{animation:boom 1.3s ease-out forwards}@keyframes boom{0%{transform:scale(.2);opacity:1}70%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+<style>.heart.big{animation-duration:2.3s}.fall{position:absolute;top:-14px;z-index:5;pointer-events:none;animation:fall 1.6s linear forwards;opacity:0}@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}90%{opacity:1}100%{transform:translateY(175px) rotate(var(--r));opacity:0}}.flyer{position:absolute;z-index:5;transition:left 1.5s ease-in,top 1.5s ease-in,opacity .4s 1.2s;animation:flap .25s steps(2) infinite}@keyframes flap{50%{transform:translateY(-3px)}}.bunny.fade{opacity:0}.bunny{position:absolute;bottom:24px;z-index:4;transition:opacity .4s;animation:hop .38s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-12px)}}.mail{margin:6px 0 12px;padding:12px;border:3px dashed var(--ink);text-align:left}.mail p{margin:0 0 8px;font-size:15px}.mail small{display:block;font-size:13px;opacity:.75;margin-top:2px}.mrow{display:flex;gap:6px}.mrow[hidden]{display:none}.mrow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:3px solid var(--ink);background:#fff}.msend{border:3px solid var(--ink);background:var(--sun);font:inherit;font-size:15px;padding:0 14px;box-shadow:3px 3px 0 var(--ink)}.mmsg{margin:6px 0 0!important;font-size:14px}.gd{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:-4px 0 12px;font-size:15px}.gd small{font-size:12px;opacity:.6}.gbtn{font:inherit;font-size:14px;padding:4px 10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.gbtn.on{background:var(--ink);color:#fff}.lng{position:absolute;top:8px;right:8px;z-index:3;font:inherit;font-size:13px;padding:3px 8px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.title{position:relative}.deco{position:absolute;top:0;left:0;z-index:1;pointer-events:none}.ftag{margin:4px 0 0;font:400 14px/1.4 var(--px);color:#c9302c;letter-spacing:.1em}.ftxt{display:inline-block;white-space:nowrap;font:400 18px/1 var(--px);padding:6px 10px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}.ftxt.red{background:#c9302c;color:#ffe08a}.ftxt.pink{background:#fbd6e5;color:#c94f6d}.heart.burst{animation:boom 1.3s ease-out forwards}@keyframes boom{0%{transform:scale(.2);opacity:1}70%{opacity:1}100%{transform:scale(1.5);opacity:0}}
 </style></head>
 <body>
 <style>
@@ -328,7 +328,7 @@ const sfx=ok=>{if(!ac||!sound)return;const t=ac.currentTime+.02;
  else{slide(392,300,t,.22);slide(330,233,t+.3,.32)}};
 const sndBtn=document.getElementById('snd');
 const setSound=on=>{if(on){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.();if(!master){master=ac.createGain();master.connect(ac.destination)}}catch(e){on=false}}
- sound=music=on;sndBtn.setAttribute('aria-pressed',on);sndBtn.textContent=on?'♪ 音樂 ON':'♪ 音樂 OFF';
+ sound=music=on;sndBtn.setAttribute('aria-pressed',on);sndBtn.textContent='♪ '+L('音樂','Music')+(on?' ON':' OFF');
  clearInterval(seq);seq=on?setInterval(tick,95):null};
 sndBtn.addEventListener('click',()=>setSound(!music));
 const modal=document.getElementById('modal');
@@ -347,7 +347,46 @@ const FR={a:EI('walk1'),b:EI('walk2'),s:EI('stand'),t:EI('think'),i:EI('idea'),c
 ['walk1','walk2','stand','think','idea','cheer','jump','pat','pat-m','peek'].forEach(n=>{const im=new Image();im.src='img/eve-'+n+'.png'});
 const eve=document.getElementById('eve'),spr=document.getElementById('spr'),bub=document.getElementById('bub');
 let ex=40,tx=40,wait=10,frame=0,busy=0,bt=null;
-const say=(t,ms=1400)=>{bub.textContent=t;bub.classList.toggle('l',ex>55);bub.classList.add('on');clearTimeout(bt);bt=setTimeout(()=>bub.classList.remove('on'),ms)};
+/* ===== 語言：中文／English ===== */
+let LANG=(()=>{try{const p=new URLSearchParams(location.search).get('lang');if(p==='en'||p==='zh')return p;const v=localStorage.getItem('fw-lang');if(v==='en'||v==='zh')return v}catch(e){}return /^zh/i.test(navigator.language||'zh')?'zh':'en'})();
+const L=(z,e)=>LANG==='en'?e:z;
+const SAYEN={'嗯……':'Hmm…','A 還是 B？':'A or B?','我看看喔':'Let me look…','慢慢想～':'No rush~','這題有陷阱喔':"Watch out, it's a trick!",'最後一題！魔王來了':'Last one. Boss time!','好棒！':'Nice!','答對了！':'You got it!','眼光不錯喔！':'Good eye!','拍拍～沒關係':"Aww, it's okay~",'好，記住了！':'Got it!','重新開始！':'Fresh start!','太厲害了！':'Wow, impressive!','很不錯喔！':'Nicely done!','我們一起練習～':"Let's practice together~",'一起玩吧！':"Let's play!",'好，安靜玩～':'Okay, quiet mode~','一起來看差在哪～':"Let's see what's different~"};
+const sayT=t=>{if(LANG!=='en')return t;if(SAYEN[t])return SAYEN[t];const m=String(t).match(/^(\d+) 連擊！太強了！$/);return m?m[1]+"x combo! You're on fire!":t};
+const QEN={B:[
+ {q:'Two leather jackets. Which one looks sharper?',a:'Thick, structured leather',b:'Thin leather that slumps',why:'Thin, floppy leather lets the shoulders sag. Sturdy leather holds a crisp shape.'},
+ {q:'Which one says quiet luxury?',a:'A few pared-back accessories',b:'Logos and accessories everywhere',why:'Every extra logo pulls the eye away from you. Pare it back, and you and the quality of the fabric get to shine.'},
+ {q:'Which artsy look could you actually wear any day?',a:'Every artsy touch at once',b:'Basics + two artsy touches',why:'Pile on every artsy detail and it reads as a costume. Basics with one or two touches feel effortless.'},
+ {q:'Which one looks more polished and professional?',a:'Fits just right',b:'Half a size too big',why:'Half a size too big, and even a great suit looks sloppy. When the shoulders, sleeves and hems fit, you look sharp.'},
+ {q:'Both have personality. Which one works better day to day?',a:'One statement piece',b:'Every statement piece at once',why:'Too many statement pieces fight for attention. Clean basics plus one hero piece let your personality come through.'},
+ {q:'Which one is relaxed, not sloppy?',a:'Hoodie + tailored trousers + loafers',b:'Hoodie + sweatpants + sneakers',why:'Mix one smart piece into a casual look, like a hoodie with tailored trousers. Comfortable, never lazy.'},
+ {q:'Both feel lively. Which one looks lighter and more natural?',a:'Baggy sporty fit, fully covered',b:'Structured cut, a print, a peek of ankle',why:"Energy isn't just about color. A structured cut, a print and a flash of ankle feel fresher and lighter."}],
+H:[
+ {q:'Warm and cool colors mixed together. Which looks more harmonious?',a:'Mostly warm, a hint of cool',b:'Half warm, half cool',why:'Equal parts warm and cool fight each other. Let one lead and use the other as an accent.'},
+ {q:'Which makeup looks more cohesive?',a:'Warm blush + cool lips',b:'Warm blush + warm lips',why:'Warm blush with cool lips splits the face in two. Keep them in the same family and everything clicks.'},
+ {q:'Which color combo works better?',a:'Clear light and dark contrast',b:'Three colors of similar depth',why:'Colors need light and dark to breathe. Three colors at the same depth feel heavy and compete.'},
+ {q:'Which one makes the skin look brighter?',a:'A nude close to the skin tone',b:'Icy pale blue',why:'A top too close to your skin tone makes your face and clothes blend together. A little contrast lights up your face.'},
+ {q:'Now take a second look: who looks "heavier"?',like:'Trust your gut: who looks slimmer?',gs:['You picked dark as slimmer, and as heavier. Exactly: dark colors shrink the outline but add visual weight.','To you, light looks slimmer and dark looks heavier. You have a good feel for color weight.'],a:'All dark',b:'All light',why:'Dark colors slim the outline but look heavier. Head-to-toe dark can feel weighty, just as a black teddy bear always looks heavier than a white one.'},
+ {q:'Which scarf gives a healthier glow?',a:'Brick red',b:'Wine red',why:'A scarf sits right next to your face, so it matters most. On cool skin tones, a purple-leaning wine red flatters more than an orange-leaning brick red.'},
+ {q:'Both in blue. Which one has more depth?',a:'One shade of blue all over',b:'Light-to-dark blues',why:'Even within one color, you need light and dark. One flat blue looks one-note; layered shades add depth.'}],
+S:[
+ {q:'Which one looks taller?',a:'Shoes match the trousers',b:'Shoes contrast with the trousers',why:'When your shoes match your trousers, the leg line runs all the way to the floor. Contrasting shoes cut it off at the ankle.'},
+ {q:'Which one makes the legs look longer?',a:'Low-rise',b:'High-rise',why:'Your legs "start" where your waistband sits. A high rise lifts the waistline and instantly adds leg.'},
+ {q:'Which coat makes you look taller?',a:'Mid-calf length',b:'Ankle length',why:'An ankle-length coat swallows you up. Show a little trouser and shoe, and your proportions get room to breathe.'},
+ {q:'Which wide-leg trousers are better proportioned?',a:'Hems pooling on the floor',b:'Hems just grazing the shoes',why:'Pooling hems look sloppy and shorten your legs. Hems that just graze your shoes keep the line clean.'},
+ {q:'Same person. Which print suits the face better?',a:'Dainty florals',b:'Big, bold flowers',why:'Big prints overpower delicate features. Match the scale of the print to the scale of your features.'},
+ {q:'Which one looks slimmer?',a:'Sleeves over the hands',b:'Sleeves pushed up to show the wrists',why:'Your wrist is the slimmest part of your arm. Push your sleeves up a little and even a loose top looks lighter.'},
+ {q:'Both in wide-leg trousers. Which one looks more balanced?',a:'Very slim, dainty shoes',b:'Shoes with some heft',why:'Wide trousers carry a lot of volume, so dainty shoes look top-heavy. A chunkier shoe evens things out.'}],
+C:[
+ {q:'Which outfit has a clearer focal point?',a:'Just one red bag',b:'Red bag + yellow headband + yellow shoes',why:'Too many pops of color make the eye jump around. Keep just one, and it gets noticed.'},
+ {q:'Which outfit looks more put-together?',a:'Belt and shoes in different colors',b:'Belt and shoes in the same color',why:'A mismatched belt and shoes look scattered. Match them and the whole outfit pulls together.'},
+ {q:'Both in bomber jackets. Which one has cleaner proportions?',a:'Top kept under the jacket hem',b:'Long tee hanging out',why:'A tee peeking out under a cropped jacket shortens your legs. Keep it under the hem for a sharper line.'},
+ {q:'Both are winter layers. Which one looks sleeker?',a:'Chunky cable knit + long cardigan',b:'Fine knit + wool coat',why:'Bulky on bulky puffs you up. Thin underneath, thick on top: just as warm, much sleeker.'},
+ {q:'Turtleneck plus necklace. Which one makes the neck look longer?',a:'Short chain sitting at the collar',b:'Long pendant on the chest',why:'A short chain on a turtleneck shortens the neck. A long pendant draws a vertical line and lengthens it.'},
+ {q:'Which top makes the shoulders look narrower?',a:'Thin straps, lots of shoulder',b:'Wide straps',why:'Thin straps make the shoulders look broader and the arms heavier. Go a little wider and your shoulders look narrower.'},
+ {q:'Your office dress code is business casual. Which one gets it right?',a:'Blazer + knit or shirt + tailored trousers + loafers',b:'Blazer + ruffled blouse or polo + jeans + sneakers',why:'Smart casual is about looking neat, not formal, so a blazer with jeans is still casual. For business casual, pair it with tailored trousers.'}]};
+const loc=it=>{if(!it||LANG!=='en')return it;const m=/^N([BHSC])(\d+)$/.exec(it.id||'');const e=m&&QEN[m[1]][+m[2]-1];if(!e)return it;
+ return {...it,q:e.q,like:e.like||it.like,gs:e.gs||it.gs,why:e.why,a:{...it.a,d:e.a},b:{...it.b,d:e.b}}};
+const say=(t,ms=1400)=>{bub.textContent=sayT(t);bub.classList.toggle('l',ex>55);bub.classList.add('on');clearTimeout(bt);bt=setTimeout(()=>bub.classList.remove('on'),ms)};
 const LINES=['嗯……','A 還是 B？','我看看喔','慢慢想～','這題有陷阱喔'];
 const walk=()=>{if(busy){busy--;return}
  if(Math.abs(tx-ex)<1.5){spr.className='spr';spr.innerHTML=S.phase==='q'||S.phase==='like'?FR.t:FR.s;if(--wait<=0){
@@ -390,18 +429,18 @@ const shareCard=async()=>{try{await document.fonts.ready}catch(e){}
  const {strong,weak,tier,sc}=result(),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
  const F=(n,en)=>`${n}px ${en?"'Press Start 2P',":''}'DotGothic16','PingFang TC','Noto Sans TC',sans-serif`;
  c.fillStyle='#ee7948';c.fillRect(0,0,W,H);c.fillStyle='#fffaf3';c.fillRect(48,48,W-96,H-96);
- c.textAlign='center';c.fillStyle='#c75a2c';c.font=F(66);c.fillText((S.name||'我')+'的穿搭眼光',W/2,190);
+ c.textAlign='center';c.fillStyle='#c75a2c';c.font=F(66);c.fillText(L((S.name||'我')+'的穿搭眼光',S.name?S.name+"'s Style Eye":'My Style Eye'),W/2,190);
  grid(c,FLOWER,96,132,6);grid(c,FLOWER,W-96-78,132,6);
  const ri=RIMG[strong+tier],bx=W/2-216,by=240;c.fillStyle='#3a302c';c.fillRect(bx,by,432,432);c.fillStyle=MEDAL[tier];c.fillRect(bx+10,by+10,412,412);
  if(ri){const im=new Image();im.src=ri;try{await im.decode()}catch(e){}c.drawImage(im,bx+24,by+24,384,384)}else grid(c,BADGE[strong][tier],W/2-90,by+126,15);
  c.font=F(60);const rk=BANK[strong].rank[tier],rw=c.measureText(rk).width+90;c.fillStyle='#3a302c';c.fillRect(W/2-rw/2,710,rw,100);c.fillStyle='#ffd166';c.fillText(rk,W/2,782);
  c.fillStyle='#3a302c';c.font=F(46);
- if(sc===N){c.fillText(N+' 題全對！「'+CATN[strong]+'」是你的強項，',W/2,920);c.fillText('也是你判斷最快的。',W/2,996)}
- else{c.fillText('你的強項是「'+CATN[strong]+'」，',W/2,920);c.fillText('最容易看走眼的是「'+CATN[weak]+'」。',W/2,996)}
- c.fillStyle='#ee7948';c.fillRect(48,H-210,W-96,162);c.fillStyle='#fff';c.font=F(42);c.fillText('你的穿搭眼光是哪一型？一起來測',W/2,H-140);c.font=F(40,1);c.fillText('IG @go_floralway',W/2,H-78);c.strokeStyle='#3a302c';c.lineWidth=10;c.strokeRect(48,48,W-96,H-96);
+ if(sc===N){c.fillText(L(N+' 題全對！「'+CATN[strong]+'」是你的強項，',N+' out of '+N+'! '+CATN[strong]+' is your strength,'),W/2,920);c.fillText(L('也是你判斷最快的。','and you spotted it fastest.'),W/2,996)}
+ else{c.fillText(L('你的強項是「'+CATN[strong]+'」，','Strength: '+CATN[strong]),W/2,920);c.fillText(L('最容易看走眼的是「'+CATN[weak]+'」。','Blind spot: '+CATN[weak]),W/2,996)}
+ c.fillStyle='#ee7948';c.fillRect(48,H-210,W-96,162);c.fillStyle='#fff';c.font=F(42);c.fillText(L('你的穿搭眼光是哪一型？一起來測',"What's your style eye? Find out →"),W/2,H-140);c.font=F(40,1);c.fillText('IG @go_floralway',W/2,H-78);c.strokeStyle='#3a302c';c.lineWidth=10;c.strokeRect(48,48,W-96,H-96);
  shimg.src=cv.toDataURL('image/png');shov.hidden=false;
  cv.toBlob(b=>{shBlob=b;try{shgo.hidden=!(navigator.canShare&&navigator.canShare({files:[new File([b],'floralway.png',{type:'image/png'})]}))}catch(e){shgo.hidden=true}},'image/png')};
-shgo.addEventListener('click',async()=>{try{await navigator.share({files:[new File([shBlob],'floralway-challenge.png',{type:'image/png'})],text:`我的穿搭眼光是「${S.rank||''}」！你是哪一型？也來測測看：https://floralway.github.io/style-quiz/game/?src=sr`})}catch(e){}});
+shgo.addEventListener('click',async()=>{try{await navigator.share({files:[new File([shBlob],'floralway-challenge.png',{type:'image/png'})],text:L(`我的穿搭眼光是「${S.rank||''}」！你是哪一型？也來測測看：https://floralway.github.io/style-quiz/game/?src=sr`,`My style eye is "${S.rank||''}"! What's yours? Take the test: https://floralway.github.io/style-quiz/game/?src=sr&lang=en`)})}catch(e){}});
 document.getElementById('sh-x').addEventListener('click',()=>{shov.hidden=true});
 const COMMENT=[
  [8,'你的眼光很準。但看別人準，不代表看自己也準，這是多數人卡住的地方。'],
@@ -417,7 +456,7 @@ let timer=null,left=SECS;
 window.claude?.hot?.snapshot?.(()=>S);
 
 /* ===== 大眾版：不分時期，隨機抽 10 題 ===== */
-const CATN={B:'風格',H:'顏色',S:'比例',C:'搭配'};
+const CATN={B:'風格',H:'顏色',S:'比例',C:'搭配'};const CATN_ZH={...CATN},CATN_EN={B:'Style',H:'Color',S:'Proportion',C:'Mix & Match'};
 {const BN={B:'風格學步生',H:'色彩學步生',S:'比例學步生',C:'搭配學步生'};Object.keys(BN).forEach(k=>{if(BANK[k].rank.length===3)BANK[k].rank.unshift(BN[k])})}
 const DIFF={B1:'m',B2:'m',B3:'h',B4:'e',B5:'m',B6:'h',B7:'e',B8:'e',H1:'m',H2:'h',H3:'h',H4:'h',H5:'e',H6:'e',H7:'e',H8:'h',S1:'e',S2:'m',S3:'m',S4:'e',S5:'m',S6:'m',S7:'h',S8:'e',C1:'e',C2:'m',C3:'m',C4:'m',C5:'m',C6:'e',C7:'h',C8:'h'};
 /* ===== 大眾版新題庫（逐類替換） ===== */
@@ -472,7 +511,7 @@ const draw=()=>{const cats=shuf(['B','H','S','C']),quota={};cats.forEach((c,i)=>
  const g=d=>shuf(pick.filter(p=>p.d===d)),hs=g('h'),boss=hs.pop(),arr=[...g('e'),...g('m'),...hs];if(boss)arr.push(boss);
  for(let i=1;i<arr.length-1;i++)if(arr[i].cat===arr[i-1].cat)for(let j=i+1;j<arr.length-1;j++)if(arr[j].d===arr[i].d&&arr[j].cat!==arr[i-1].cat){[arr[i],arr[j]]=[arr[j],arr[i]];break}
  return arr.map(p=>p.id)};
-const cur=()=>PM[S.qs[S.i]];
+const cur=()=>loc(PM[S.qs[S.i]]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* 主角：一女一男，封面走路、題目裡當出題人 */
@@ -646,13 +685,13 @@ let storyRaf=0;
 const story=()=>{S.phase='story';stop();mode(true);setTrack('story');storyLight=0;
  const old=document.querySelector('.story');if(old)old.remove();
  const box=document.createElement('div');box.className='story';
- box.innerHTML=`<canvas id="sv"></canvas><p class="cap" id="cap"></p><button class="skip" id="skip">略過 ▶</button><div class="flash" id="flash"></div>`;
+ box.innerHTML=`<canvas id="sv"></canvas><p class="cap" id="cap"></p><button class="skip" id="skip">${L('略過','Skip')} ▶</button><div class="flash" id="flash"></div>`;
  screenEl.appendChild(box);const cv=box.querySelector('canvas'),Wc=120,Hc=Math.max(150,Math.round(120*box.clientHeight/Math.max(1,box.clientWidth)));cv.width=Wc;cv.height=Hc;
  const c=cv.getContext('2d'),cap=box.querySelector('#cap'),GY=Math.round(Hc*.66),STEND=100,v=20,t0=performance.now();
  const flowers=Array.from({length:46},(_,i)=>({X:STEND+30+i*7+Math.random()*5,d:Math.random()*.9,col:FLC[i%FLC.length],h:3+Math.random()*5|0,y:Math.random()*8|0}));
  const petals=Array.from({length:26},()=>({x:Wc+Math.random()*120,y:Math.random()*GY,vx:-(8+Math.random()*14),vy:4+Math.random()*6,col:FLC[Math.random()*FLC.length|0],d:Math.random()*2}));
  const gy=X=>X<STEND?Math.floor(X/16)*6:Math.floor(STEND/16)*6;
- const caps=[[.3,'門的另一邊……'],[2.9,'前面……好像有光'],[4.6,(S.name?S.name+'，':'')+'這條路上，開滿了各種可能'],[6.6,'準備好了嗎？']];let ci=-1,lastStep=-1,done=0;
+ const caps=[[.3,L('門的另一邊……','Beyond the door…')],[2.9,L('前面……好像有光','Is that a light up ahead…?')],[4.6,L((S.name?S.name+'，':'')+'這條路上，開滿了各種可能',(S.name?S.name+', a':'A')+' path in full bloom, full of possibilities')],[6.6,L('準備好了嗎？','Ready?')]];let ci=-1,lastStep=-1,done=0;
  const fin=()=>{if(done)return;done=1;cancelAnimationFrame(storyRaf);const f=box.querySelector('#flash');f.classList.add('on');setTimeout(()=>{box.remove();newGame()},650)};
  box.querySelector('#skip').addEventListener('click',fin);
  const sil=(rows,x,y,k=2)=>{c.fillStyle='#4a3d42';rows.forEach((r,j)=>{const a=r.search(/[^.]/),z=r.length-1-[...r].reverse().join('').search(/[^.]/);if(a<0)return;const legs=j>=11;[...r].forEach((ch,i)=>{if(legs?ch!=='.':(i>=a&&i<=z))c.fillRect(x+i*k,y+j*k,k,k)})})};
@@ -696,19 +735,20 @@ const mode=t=>{walkEl.classList.toggle('off',t);screenEl.classList.toggle('tt',t
 const MQ=[".kkk.","...k.","..k..",".....","..k.."];
 const prog=()=>Array.from({length:N},(_,i)=>i<S.picks.length?(S.picks[i]?px(FLOWER,1.4):(S.marks&&S.marks[i]==='?')?px(MQ,3):px(MB,3)):px(MP,3)).join('');
 const hud=()=>{const it=cur(),gs=['B','H','S','C'][Math.min(3,Math.floor(S.i/2.5))];
- return `<div class="hud"><span class="grow">${px(ICON[gs],2)}<b>${CATN[it.cat]}題</b></span><span>Q ${S.i+1}/${N}</span><span>★ ${S.score}</span></div>
- <div class="ctl"><button id="rs">↺ 重來</button><button id="hm">回首頁</button></div>
+ return `<div class="hud"><span class="grow">${px(ICON[gs],2)}<b>${L(CATN[it.cat]+'題',CATN[it.cat])}</b></span><span>Q ${S.i+1}/${N}</span><span>★ ${S.score}</span></div>
+ <div class="ctl"><button id="rs">↺ ${L('重來','Restart')}</button><button id="hm">${L('回首頁','Home')}</button></div>
  <div class="lives">${prog()}</div>`};
 const host=t=>`<div class="qhost"><div class="hosts">${SP3.g1}${SP3.b1}</div><p class="q">${t}</p></div>`;
 
 const title=()=>{S={phase:'title',i:0,score:0,picks:[],asked:S.asked,name:S.name||'',gender:S.gender||''};stop();mode(true);setTrack('title');cancelAnimationFrame(storyRaf);document.querySelector('.story')?.remove();
  scr.innerHTML=`<div class="title">
-  <h2 id="ttl">你的穿搭眼光<br>是哪一型？</h2>
+  <button class="lng" id="lng" type="button">${L('EN','中文')}</button>
+  <h2 id="ttl">${L('你的穿搭眼光<br>是哪一型？',"What's your<br>style eye?")}</h2>
   <div class="scene" id="scene"><div class="ground"></div></div>
-  <p class="sub">${N} 題二選一，找出你的強項和盲點<br>每次抽到的題目都不一樣</p>
-  <label class="nm">怎麼稱呼你？<input id="nm" maxlength="10" placeholder="例如：小美" value="${esc(S.name)}" autocomplete="nickname"></label>
-  <div class="gd" role="radiogroup" aria-label="性別（選填）"><span>你是</span>${[["f","女生"],["m","男生"],["x","不透露"]].map(([k,t])=>`<button type="button" class="gbtn${S.gender===k?' on':''}" data-g="${k}" aria-pressed="${S.gender===k}">${t}</button>`).join('')}<small>選填</small></div>
-  <button class="go" id="go">♪ 開音樂進門 ▶</button><button class="goq" id="goq">安靜進門</button></div>`;
+  <p class="sub">${L(N+' 題二選一，找出你的強項和盲點<br>每次抽到的題目都不一樣',N+' this-or-that rounds to find your strengths and blind spots<br>New questions every time you play')}</p>
+  <label class="nm">${L('怎麼稱呼你？',"What's your name?")}<input id="nm" maxlength="10" placeholder="${L('例如：小美','e.g. Mia')}" value="${esc(S.name)}" autocomplete="nickname"></label>
+  <div class="gd" role="radiogroup" aria-label="${L('性別（選填）','Gender (optional)')}"><span>${L('你是',"I'm a")}</span>${[["f",L("女生","woman")],["m",L("男生","man")],["x",L("不透露","rather not say")]].map(([k,t])=>`<button type="button" class="gbtn${S.gender===k?' on':''}" data-g="${k}" aria-pressed="${S.gender===k}">${t}</button>`).join('')}<small>${L('選填','optional')}</small></div>
+  <button class="go" id="go">♪ ${L('開音樂進門','Step in with music')} ▶</button><button class="goq" id="goq">${L('安靜進門','Step in quietly')}</button></div>`;
  requestAnimationFrame(sceneInit)};
 
 const stop=()=>{clearInterval(timer);timer=null};
@@ -716,15 +756,15 @@ const newGame=(qs)=>{const name=S.name||'';
  S={phase:'q',qs:qs||draw(),i:0,score:0,picks:[],asked:1,like:null,mis:0,streak:0,best:0,name,gender:S.gender||'',times:[],uns:0,marks:[]};mode(false);setTrack('game');ask()};
 
 const opts=(it,crop)=>`<div class="opts${it.wide?' wide':''}">${['a','b'].map(k=>`<button class="opt" id="op-${k}" data-k="${k}"><span class="tag">${k.toUpperCase()}</span>${slot(it[k],crop)}<p class="lab" hidden>${it[k].d}</p></button>`).join('')}</div>`;
-const unsureBtn='<button class="unsure" id="unsure">我看不出差別</button>';
-const boss=()=>S.i===N-1&&cur().d==='h'?'<p class="boss">★ FINAL｜魔王題 ★</p>':'';
+const unsureBtn=()=>`<button class="unsure" id="unsure">${L('我看不出差別','They look the same to me')}</button>`;
+const boss=()=>S.i===N-1&&cur().d==='h'?`<p class="boss">★ FINAL｜${L('魔王題','Boss Round')} ★</p>`:'';
 const like=()=>{S.phase='like';stop();const it=cur();
- scr.innerHTML=hud()+boss()+`<p class="step">第一步｜憑直覺，不用想太多</p>`+host(it.like)+opts(it,it.crop)};
+ scr.innerHTML=hud()+boss()+`<p class="step">${L('第一步｜憑直覺，不用想太多','Step 1｜Trust your gut')}</p>`+host(it.like)+opts(it,it.crop)};
 const ask=()=>{const it=cur();if(it.two&&S.like==null){if(S.i===N-1)setTimeout(()=>say('最後一題！魔王來了',1800),300);return like()}
  if(!it.two&&S.i===N-1)setTimeout(()=>say('最後一題！魔王來了',1800),300);
  S.phase='q';S.t0=performance.now();
  scr.innerHTML=hud()+(it.two?'':boss())+`
- ${it.two?'<p class="step">第二步｜換個角度想想</p>':''}`+host(it.q)+opts(it)+unsureBtn;
+ ${it.two?`<p class="step">${L('第二步｜換個角度想想','Step 2｜Now take a second look')}</p>`:''}`+host(it.q)+opts(it)+unsureBtn();
  stop()};
 
 const answer=k=>{stop();const it=cur(),ok=k===it.ans,uns=k==='?';if(uns)S.uns=(S.uns||0)+1;(S.marks=S.marks||[]).push(ok?'o':uns?'?':'x');document.getElementById('unsure')?.remove();(S.times=S.times||[]).push(performance.now()-(S.t0||performance.now()));
@@ -732,15 +772,15 @@ const answer=k=>{stop();const it=cur(),ok=k===it.ans,uns=k==='?';if(uns)S.uns=(S
  S.picks.push(ok);S.phase='v';if(uns){busy=10;tx=ex;spr.className='spr';spr.innerHTML=FR.i;say('一起來看差在哪～',1800)}else{sfx(ok);react(ok)}
  if(ok&&S.streak>=3){spr.innerHTML=FR.j;eve.classList.remove('jump');void eve.offsetWidth;eve.classList.add('jump2');setTimeout(()=>eve.classList.remove('jump2'),900);say(S.streak+' 連擊！太強了！',1600)}
  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;b.querySelector('.lab').hidden=false;b.classList.add(b.dataset.k===it.ans?'ok':'no')});
- const combo=ok&&S.streak>=2?`<span class="combo">×${S.streak} 連擊</span>`:'';
- const head=uns?'<h3 class="u">沒關係，一起來看差在哪</h3>':k===null?'<h3 class="m">TIME UP!</h3>':ok?`<h3 class="g">GOOD!${combo}</h3>`:'<h3 class="m">MISS…</h3>';
- const hard=it.d==='h'?`<p class="quip">${ok?'這題是難題，你答對了！':'這題本來就是難題，卡住很正常。'}</p>`:'';
+ const combo=ok&&S.streak>=2?`<span class="combo">×${S.streak} ${L('連擊','combo')}</span>`:'';
+ const head=uns?`<h3 class="u">${L('沒關係，一起來看差在哪',"No worries, let's see what makes the difference")}</h3>`:k===null?'<h3 class="m">TIME UP!</h3>':ok?`<h3 class="g">GOOD!${combo}</h3>`:'<h3 class="m">MISS…</h3>';
+ const hard=it.d==='h'?`<p class="quip">${ok?L('這題是難題，你答對了！','That was a tricky one, and you nailed it!'):L('這題本來就是難題，卡住很正常。',"This one's tricky. Totally normal to get stuck.")}</p>`:'';
  const last=S.i===N-1;let gap='';
  if(it.two){const same=S.like===it.ans;if(!same)S.mis=(S.mis||0)+1;
-  gap=it.gs?`<p class="gap">${S.like===it.ans?it.gs[0]:it.gs[1]}</p>`:`<p class="gap">${same?'你喜歡的剛好就是適合這個情境的，這題直覺很準。':`你喜歡的是 ${S.like.toUpperCase()}，但這個情境適合的是 ${it.ans.toUpperCase()}。${it.gap}`}</p>`}
+  gap=it.gs?`<p class="gap">${S.like===it.ans?it.gs[0]:it.gs[1]}</p>`:`<p class="gap">${same?L('你喜歡的剛好就是適合這個情境的，這題直覺很準。','Your favorite is exactly right for this one. Great instinct.'):L(`你喜歡的是 ${S.like.toUpperCase()}，但這個情境適合的是 ${it.ans.toUpperCase()}。${it.gap||''}`,`You picked ${S.like.toUpperCase()}, but ${it.ans.toUpperCase()} works better here.`)}</p>`}
  scr.insertAdjacentHTML('beforeend',`<div class="verdict">${head}${hard}
-  ${gap}<div class="say">${px(FLOWER,3)}<p><small>Evelyn 老師說</small>正解是 ${it.ans.toUpperCase()}。${it.why}</p></div>
-  <button class="next" id="nx">${last?'看結果 ▶':'下一題 ▶'}</button></div>`);
+  ${gap}<div class="say">${px(FLOWER,3)}<p><small>${L('Evelyn 老師說',"Evelyn's note")}</small>${L('正解是 '+it.ans.toUpperCase()+'。','Answer: '+it.ans.toUpperCase()+'. ')}${it.why}</p></div>
+  <button class="next" id="nx">${last?L('看結果','See my results')+' ▶':L('下一題','Next')+' ▶'}</button></div>`);
  document.querySelector('.lives').innerHTML=prog();
  document.getElementById('nx').focus()};
 
@@ -754,34 +794,45 @@ const HOOK={B:'喜歡的風格，卻穿不出感覺？',H:'喜歡的顏色，卻
 const CTAS={B:'看看從哪裡開始，慢慢找到屬於你的風格方向',H:'看看什麼方式，能幫你找到真正襯你的顏色',S:'看看什麼方式，能幫你找到最適合自己的身形比例',C:'看看什麼方式，能幫你把喜歡的單品搭在一起'};
 const DEFTURN='看別人容易，看自己卻卡關？<br>很正常，因為每個人看自己時都有盲點。';
 const cmt=sc=>COMMENT.find(c=>sc>=c[0])[1];
+const RANK_ZH={},CTAS_ZH={...CTAS},COMMENT_ZH=COMMENT.map(c=>c[1]);['B','H','S','C'].forEach(k=>RANK_ZH[k]=[...BANK[k].rank]);
+const RANK_EN={B:['Style Rookie','Style Apprentice','Style Explorer','Signature Stylist'],H:['Color Rookie','Color Apprentice','Color Spotter','Glow Wizard'],S:['Proportion Rookie','Proportion Apprentice','Line Detective','Silhouette Sculptor'],C:['Mix & Match Rookie','Mix & Match Apprentice','Closet Curator','Outfit Mastermind']};
+const CTAS_EN={B:'See where to begin, and find a style direction that feels like you',H:'Explore what can help you find the colors that truly flatter you',S:'Explore what can help you find the proportions that suit your body',C:'Explore how to bring the pieces you love together'};
+const COMMENT_EN=["You have a sharp eye. But seeing it on others isn't the same as seeing it on yourself, and that's where most people get stuck.",'Your instincts are half right. The other half gets fooled by "that looks fine."',"It's not that you don't have an eye. No one's ever shown you where to look."];
+const applyLang=()=>{const en=LANG==='en';Object.assign(CATN,en?CATN_EN:CATN_ZH);['B','H','S','C'].forEach(k=>{BANK[k].rank.splice(0,4,...(en?RANK_EN:RANK_ZH)[k])});Object.assign(CTAS,en?CTAS_EN:CTAS_ZH);COMMENT.forEach((c,i)=>c[1]=(en?COMMENT_EN:COMMENT_ZH)[i]);
+ document.documentElement.lang=en?'en':'zh-Hant';document.title=L('質穎穿搭圖鑑','Floralway Style Eye');
+ const h=document.querySelector('#logo h1');if(h)h.textContent=L('質穎穿搭圖鑑','Floralway Style Eye');
+ sndBtn.textContent=music?'♪ '+L('音樂','Music')+' ON':'♪ '+L('音樂','Music')+' OFF';
+ const sh=document.getElementById('shov');if(sh){sh.querySelector('#shimg').alt=L('我的質穎穿搭圖鑑結果','My Floralway Style Eye result');sh.querySelector('p').textContent=L('長按圖片，就可以儲存到相簿','Press and hold to save the image');sh.querySelector('#sh-go').textContent=L('分享圖片','Share');sh.querySelector('#sh-x').textContent=L('關閉','Close')}};
+applyLang();
 
 /* 答題紀錄與 Email：LOG_URL 填入 Apps Script 網址後才會送出 */
 const LOG_URL='https://script.google.com/macros/s/AKfycbw7NwbeW6pWT7fxrZjjCbufZiKqb-EOGuS7kupi3J6jSrfjwSWcWKHwnbDHbekd8pCPHA/exec';
 const SRC=(()=>{try{const u=new URLSearchParams(location.search);return u.get('utm_source')||u.get('src')||(document.referrer?new URL(document.referrer).hostname:'')}catch(e){return''}})();
 const send=d=>{if(!LOG_URL)return Promise.resolve(false);return fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(()=>true).catch(()=>false)};
 const logGame=R=>{S.sid=S.sid||(Date.now().toString(36)+Math.random().toString(36).slice(2,7));const F=fest(),pc=c=>R.r[c].n?Math.round(R.r[c].ok/R.r[c].n*100):'';
- send({type:'game',sid:S.sid,name:S.name||'',score:R.sc,rank:BANK[R.strong].rank[R.tier],strong:CATN[R.strong],weak:R.sc===N?'':CATN[R.weak],B:pc('B'),H:pc('H'),S:pc('S'),C:pc('C'),unsure:S.uns||0,
+ send({type:'game',sid:S.sid,name:S.name||'',score:R.sc,rank:RANK_ZH[R.strong][R.tier],strong:CATN_ZH[R.strong],weak:R.sc===N?'':CATN_ZH[R.weak],lang:LANG,B:pc('B'),H:pc('H'),S:pc('S'),C:pc('C'),unsure:S.uns||0,
   qs:S.qs.map((id,i)=>id+((S.marks||[])[i]||'')).join(' '),secs:Math.round((S.times||[]).reduce((a,b)=>a+b,0)/1000),fest:F?F.k:'',src:SRC,mobile:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'手機':'電腦',gender:({f:'女',m:'男',x:'不透露'})[S.gender]||''})};
 const mailSubmit=()=>{const el=document.getElementById('em'),msg=document.getElementById('mmsg'),v=(el.value||'').trim();
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){msg.hidden=false;msg.textContent='Email 格式好像不太對，再確認一下？';el.focus();return}
- document.getElementById('msend').disabled=true;send({type:'email',sid:S.sid,name:S.name||'',email:v}).then(()=>{document.querySelector('.mrow').hidden=true;msg.hidden=false;msg.textContent='謝謝你，已經收到了！'})};
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){msg.hidden=false;msg.textContent=L('Email 格式好像不太對，再確認一下？',"Hmm, that email doesn't look right. Mind checking it?");el.focus();return}
+ document.getElementById('msend').disabled=true;send({type:'email',sid:S.sid,name:S.name||'',email:v,lang:LANG}).then(()=>{document.querySelector('.mrow').hidden=true;msg.hidden=false;msg.textContent=L('謝謝你，已經收到了！',"Thank you, you're in!")})};
 const end=()=>{S.phase='end';const R=result(),{r,strong,weak,tier,sc}=R,nTwo=S.qs.filter(id=>PM[id].two).length;S.rank=BANK[strong].rank[tier];
  try{logGame(R)}catch(e){}
  setTimeout(()=>say(sc>=8?'太厲害了！':sc>=5?'很不錯喔！':'我們一起練習～',2200),400);
- const blind=sc===N?`${N} 題全對！「<b>${CATN[strong]}</b>」是你的強項，也是你判斷最快的。`:`<span class="seg">你的強項是「<b>${CATN[strong]}</b>」，</span><span class="seg">最容易看走眼的是「<b>${CATN[weak]}</b>」。</span>`+(S.uns?`<br><small class="unsn">有 ${S.uns} 題你看不出差別。看不出來很正常，這正是需要專業眼光的地方。</small>`:'');
+ const blind=sc===N?L(`${N} 題全對！「<b>${CATN[strong]}</b>」是你的強項，也是你判斷最快的。`,`${N} out of ${N}! <b>${CATN[strong]}</b> is your strength, and you spotted it fastest.`):L(`<span class="seg">你的強項是「<b>${CATN[strong]}</b>」，</span><span class="seg">最容易看走眼的是「<b>${CATN[weak]}</b>」。</span>`,`<span class="seg">Your strength: <b>${CATN[strong]}</b>.</span> <span class="seg">Your blind spot: <b>${CATN[weak]}</b>.</span>`)+(S.uns?`<br><small class="unsn">${L(`有 ${S.uns} 題你看不出差別。看不出來很正常，這正是需要專業眼光的地方。`,`${S.uns} ${S.uns>1?'pairs':'pair'} looked the same to you. Totally normal. That's exactly where a trained eye comes in.`)}</small>`:'');
  scr.innerHTML=`<div class="end">
-  <p class="hi">${S.name?esc(S.name)+'，':''}你的穿搭眼光是</p>
+  <p class="hi">${L((S.name?esc(S.name)+'，':'')+'你的穿搭眼光是',(S.name?esc(S.name)+', y':'Y')+'our style eye is…')}</p>
   ${badge(strong,tier)}
   <div class="rank">${BANK[strong].rank[tier]}</div>
   <div class="score">${sc} / ${N}</div>
   <div class="tiles">${['B','H','S','C'].map(c=>{const pc=Math.round(r[c].ok/r[c].n*100);return `<div class="tile${c===strong?' best':''}${c===weak&&sc<N?' weak':''}">${px(ICON[c],3)}<b>${pc}%</b><span>${CATN[c]}</span></div>`}).join('')}</div>
   <div class="blind">${blind}</div>
-  <a class="cta" href="https://floralway.github.io/style-quiz/">免費測驗：你的穿搭，該先從哪裡開始？ ▶<small>${sc===N?'看看你的穿搭下一步，可以往哪裡走':CTAS[weak]}</small></a>
-  <div class="mail"><p>想多學一點穿搭小知識？<small>留下 Email，收到《花路通信》，隨時可以取消。</small></p><div class="mrow"><input type="email" id="em" placeholder="you@example.com" autocomplete="email" inputmode="email"><button class="msend" id="msend">訂閱</button></div><p class="mmsg" id="mmsg" hidden></p></div>
-  <button class="ghost" id="again">再玩一次</button><button class="ghost" id="share">截圖分享</button>
+  <a class="cta" href="https://floralway.github.io/style-quiz/?src=game${L('','&lang=en')}">${L('免費測驗：你的穿搭，該先從哪裡開始？','Free quiz: Where should your style begin?')} ▶<small>${sc===N?L('看看你的穿搭下一步，可以往哪裡走','See where your style could go next'):CTAS[weak]}</small></a>
+  <div class="mail"><p>${L('想多學一點穿搭小知識？','Want more styling tips?')}<small>${L('留下 Email，收到《花路通信》，隨時可以取消。',"Get Evelyn's styling letters in English. Unsubscribe anytime.")}</small></p><div class="mrow"><input type="email" id="em" placeholder="you@example.com" autocomplete="email" inputmode="email"><button class="msend" id="msend">${L('訂閱','Subscribe')}</button></div><p class="mmsg" id="mmsg" hidden></p></div>
+  <button class="ghost" id="again">${L('再玩一次','Play again')}</button><button class="ghost" id="share">${L('截圖分享','Share my result')}</button>
   <p class="ig">Instagram　@go_floralway</p></div>`};
 
 scr.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='lng'){LANG=LANG==='en'?'zh':'en';try{localStorage.setItem('fw-lang',LANG)}catch(e){}const nm=document.getElementById('nm');if(nm)S.name=nm.value.trim().slice(0,10);applyLang();title();return}
  if(t.classList.contains('gbtn')){S.gender=S.gender===t.dataset.g?'':t.dataset.g;document.querySelectorAll('.gbtn').forEach(b=>{const on=b.dataset.g===S.gender;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return}
  if(t.id==='go'||t.id==='goq'){setSound(t.id==='go');openDoor()}
  else if(t.classList.contains('opt')&&S.phase==='like'){S.like=t.dataset.k;say('好，記住了！');ask()}
